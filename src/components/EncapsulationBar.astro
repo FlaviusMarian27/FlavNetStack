@@ -1,0 +1,163 @@
+---
+/**
+ * Structura datelor la nivelul unui strat.
+ *
+ * Pe lângă bucățile stratului, bara conține și „fantomele": ce a adăugat stratul de dedesubt.
+ * Sunt ascunse și apar doar în animații (vezi encapsulation.ts), ca să se vadă cum ies
+ * când urci. Pe stratul Fizic, fantoma e cadrul întreg care se transformă în biți.
+ */
+import { bitGroups, frame, layers, layerStyle, type DataPiece, type Layer } from '../data/layers';
+
+interface Props {
+  layer: Layer;
+}
+
+const { layer } = Astro.props;
+
+const DATA_LAYERS_FROM = 5;
+const isPhysical = layer.number === 1;
+
+const pieces = frame.filter((piece) => piece.addedBy >= layer.number - 1);
+const isGhost = (piece: DataPiece) => isPhysical || piece.addedBy < layer.number;
+// Straturile 5-7 lucrează toate cu „Date", deci acolo datele sunt bucata curentă.
+const isCurrent = (piece: DataPiece) =>
+  piece.addedBy <= layer.number || (isPhysical && piece.addedBy === 2) || layer.number >= DATA_LAYERS_FROM;
+const isNew = (piece: DataPiece) => piece.addedBy === layer.number;
+
+const styleOf = (piece: DataPiece) =>
+  layerStyle(layers.find(({ number }) => number === piece.addedBy)!);
+---
+
+<div class="track">
+  <ol data-frame class="frame">
+    {
+      pieces.map((piece) => (
+        <li
+          class:list={['piece', { 'is-current': isCurrent(piece), 'is-ghost': isGhost(piece), 'is-data': piece.addedBy === 7 }]}
+          data-ghost={isGhost(piece) || undefined}
+          data-new={isNew(piece) || undefined}
+          data-trailer={piece.trailer}
+          style={styleOf(piece)}
+        >
+          <span class="short">{piece.shortLabel}</span>
+          <span class="full">{piece.label}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    layer.number <= 2 && (
+      <div data-bits class:list={['bits', { 'is-ghost': !isPhysical }]} aria-hidden="true">
+        {bitGroups.map((group) => (
+          <span data-bit-group class="bit-group">
+            {[...group].map((bit) => (
+              <span class:list={[bit === '0' && 'text-graphite']}>{bit}</span>
+            ))}
+          </span>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .track {
+    container-type: inline-size;
+    display: grid;
+    height: 2.2em;
+    overflow: clip;
+    font-size: var(--text-label);
+  }
+
+  .full {
+    display: none;
+  }
+
+  /* Etichetele complete apar doar dacă încape cadrul întreg, cel de pe stratul 2. */
+  @container (width >= 37em) {
+    .short {
+      display: none;
+    }
+
+    .full {
+      display: inline;
+    }
+  }
+
+  .frame,
+  .bits {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .frame {
+    display: flex;
+    align-items: center;
+    gap: 0.2em;
+  }
+
+  /* Bucățile mai vechi: culoarea stratului lor, dar ștearsă. */
+  .piece {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding-inline: 0.6em;
+    overflow: hidden;
+    border-radius: 0.2em;
+    background: color-mix(in srgb, var(--layer) 35%, var(--color-paper));
+    color: var(--color-coal);
+    white-space: nowrap;
+  }
+
+  .piece.is-data {
+    flex: 0 1 35%;
+    min-width: 0;
+  }
+
+  /* Bucata adăugată acum: culoarea plină a stratului și text bold. */
+  .piece.is-current {
+    background: var(--layer);
+    color: var(--layer-text);
+    font-weight: 700;
+  }
+
+  .is-ghost {
+    display: none;
+  }
+
+  /* Grupele de 8 biți care nu încap pe rând trec dedesubt, unde sunt tăiate. */
+  .bits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.5em;
+    height: 2.2em;
+    overflow: hidden;
+    color: var(--layer-ink);
+    font-weight: 700;
+    line-height: 2.2;
+  }
+
+  .bits.is-ghost {
+    display: none;
+  }
+
+  .bit-group {
+    display: flex;
+  }
+
+  .bit-group > span {
+    width: 0.68em;
+    text-align: center;
+  }
+
+  @media (width < 64rem) {
+    .piece {
+      padding-inline: 0.45em;
+      font-size: 0.9em;
+    }
+  }
+</style>

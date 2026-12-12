@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+/* Culorile straturilor NU sunt aici: vin din src/data/layers.ts prin layerStyle(). */
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+
+  --color-night: #16171b;
+  --color-ink: #f2eee6;
+  --color-muted: #bab4a9;
+  --color-line: #34353b;
+
+  /* Straturile: fundal alb cald, cu text închis. */
+  --color-paper: #fafaf7;
+  --color-coal: #1c1c1e;
+  --color-graphite: #4a4a4f;
+
+  /*
+   * Accentul pentru „NetStack" (titlu și logo). Variante:
+   *   A. nisip           #e2c99a  <- aleasă: caldă și discretă, aproape de albul titlului
+   *   B. lut deschis     #dba58a  mai prezentă, dar seamănă cu straturile 2 și 1
+   */
+  --color-accent: #e2c99a;
+
+  /* Mărimile țin cont și de înălțime (svh), ca un strat să încapă mereu pe un ecran. */
+  --text-hero: clamp(2rem, min(10.5vw, 19svh), 11rem);
+  --text-number: clamp(4rem, min(26vw, 13svh), 9rem);
+  --text-title: clamp(2.25rem, min(5vw, 10svh), 5.75rem);
+  --text-lead: clamp(1.25rem, min(1.9vw, 3.6svh), 2.125rem);
+  --text-label: clamp(1.125rem, min(1.4vw, 2.6svh), 1.5rem);
+  --text-small: clamp(1rem, 2.1svh, 1.25rem);
+  --text-pdu: clamp(1.75rem, min(2.6vw, 4.6svh), 3rem);
+  --text-chip: clamp(1.25rem, min(1.9vw, 3.6svh), 2.125rem);
+}
+
+@theme inline {
+  --color-layer: var(--layer);
+  --color-layer-text: var(--layer-text);
+  --color-layer-ink: var(--layer-ink);
+  --color-layer-accent: var(--layer-accent);
+}
+
+:root {
+  --nav-height: 4rem;
+  color-scheme: dark;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --nav-height: 5rem;
+    /* Pe ferestre scunde numărul cedează primul loc, nu textul de citit. */
+    --text-number: clamp(5rem, min(20vw, max(15svh, 100svh - 46.5rem)), 21rem);
+  }
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-ink);
+  scroll-padding-top: var(--nav-height);
+  scroll-snap-type: y mandatory;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Un ecran întreg, minus bara de sus. Pe telefon, straturile cu multe chip-uri sunt mai înalte. */
+@utility screen-section {
+  min-height: calc(100svh - var(--nav-height));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/*
+ * Telefoane și ferestre foarte scunde: un strat nu încape pe un ecran, iar snap-ul ar sări
+ * peste cardurile de jos și peste bara de încapsulare. Deci scroll normal.
+ */
+@media (width < 64rem) or (height < 35rem) {
+  html {
+    scroll-snap-type: none;
+  }
+}
+
+/* Titluri late, ca inscripțiile de pe echipamente. */
+@utility font-wide {
+  font-stretch: 118%;
+}
+
+/* Ascunde hero-ul doar cât se încarcă GSAP, ca să nu clipească. Vezi BaseLayout. */
+.anim-pending [data-hero] {
+  visibility: hidden;
+}

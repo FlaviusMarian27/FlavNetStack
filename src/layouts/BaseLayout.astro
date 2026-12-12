@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#16171b" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <title>{title}</title>
+    <script is:inline>
+      // Dacă scriptul de animații nu se încarcă, hero-ul apare oricum după 2 secunde.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const root = document.documentElement;
+        root.classList.add('anim-pending');
+        setTimeout(() => root.classList.remove('anim-pending'), 2000);
+      }
+    </script>
+  </head>
+  <body class="bg-night pt-(--nav-height) font-sans text-ink antialiased">
+    <Navbar />
+    <slot />
+    <script>
+      import '../scripts/animations';
+      import '../scripts/encapsulation';
+      import '../scripts/network';
+      import '../scripts/section-wheel';
+    </script>
+  </body>
+</html>

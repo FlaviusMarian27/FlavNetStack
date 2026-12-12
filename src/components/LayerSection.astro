@@ -1,0 +1,61 @@
+---
+import ChipField from './ChipField.astro';
+import EncapsulationPanel from './EncapsulationPanel.astro';
+import { layerId, layerStyle, type Layer } from '../data/layers';
+
+interface Props {
+  layer: Layer;
+}
+
+const { layer } = Astro.props;
+const id = layerId(layer);
+---
+
+<section
+  id={id}
+  data-layer
+  aria-labelledby={`${id}-titlu`}
+  style={layerStyle(layer)}
+  class="screen-section flex flex-col overflow-x-clip border-t-8 border-layer bg-paper text-graphite"
+>
+  {/* `snap-end`: dacă secțiunea iese mai înaltă decât fereastra, snap-ul te lasă și la capătul ei. */}
+  <div
+    class="mx-auto flex w-full snap-end max-w-[120rem] flex-1 flex-col justify-center gap-7 px-5 pt-10 sm:px-10 lg:justify-start lg:gap-[max(1rem,2svh)] 2xl:px-16"
+  >
+    <div
+      class="grid gap-7 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10"
+    >
+    <div class="lg:self-center">
+      <div
+        data-layer-title
+        class="font-wide text-number leading-[0.8] font-extrabold text-layer"
+      >
+        {layer.number}
+      </div>
+      <h2
+        id={`${id}-titlu`}
+        data-layer-title
+        class="font-wide mt-5 text-title leading-none font-bold text-coal tracking-tight lg:mt-[3svh]"
+      >
+        {layer.name}
+      </h2>
+      <p data-layer-text lang="en" class="mt-2 text-lead">{layer.englishName}</p>
+      <p data-layer-text class="mt-4 max-w-[36ch] text-lead leading-snug text-pretty lg:mt-[3svh]">
+        {layer.description}
+      </p>
+      {/* Pe ferestre scunde rămâne doar PDU-ul din panoul de jos, ca totul să încapă pe un ecran. */}
+      <p
+        data-layer-text
+        class="mt-4 text-lead lg:mt-[3svh] lg:[@media(max-height:50rem)]:hidden"
+      >
+        <abbr title="Protocol Data Unit, unitatea de date a stratului" class="no-underline">PDU</abbr>{': '}
+        <strong class="font-bold text-layer-ink">{layer.pdu}</strong>
+      </p>
+    </div>
+
+    <ChipField layerName={layer.name} chips={layer.chips} />
+    </div>
+
+    <EncapsulationPanel layer={layer} />
+  </div>
+</section>

@@ -29,6 +29,15 @@ npm install
 npm run dev
 ```
 
+Then open <http://localhost:4321/FlavNetStack/>.
+
+All layer content (names, colors, PDUs, chips) lives in `src/data/layers.ts`.
+
+## Deploy
+
+Every push to `main` builds the site and publishes it to GitHub Pages
+through `.github/workflows/deploy.yml`.
+
 ## Author
 
 Flavius-Andrei Marian · [GitHub](https://github.com/FlaviusMarian27)

@@ -1,0 +1,40 @@
+---
+import { layers, layerId, layerStyle } from '../data/layers';
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-10 flex h-(--nav-height) items-center justify-between gap-2 border-b border-line bg-night px-3 sm:px-6 2xl:px-12"
+>
+  <a
+    href="#acasa"
+    aria-label="FlavNetStack, sus la început"
+    class="flex shrink-0 items-center gap-3 rounded-sm text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent 2xl:text-3xl"
+  >
+    <svg viewBox="0 0 20 18" class="h-6 w-7 fill-accent" aria-hidden="true">
+      <rect width="20" height="4"></rect>
+      <rect y="7" width="20" height="4"></rect>
+      <rect y="14" width="20" height="4"></rect>
+    </svg>
+    <span class="hidden sm:inline">Flav<span class="text-accent">NetStack</span></span>
+  </a>
+
+  <nav aria-label="Straturile OSI">
+    <ul class="flex items-center sm:gap-1">
+      {
+        layers.map((layer) => (
+          <li style={layerStyle(layer)}>
+            <a
+              href={`#${layerId(layer)}`}
+              data-nav-link={layerId(layer)}
+              aria-label={`Stratul ${layer.number}, ${layer.name}`}
+              class="flex h-11 min-w-9 items-center justify-center gap-2 rounded-md px-2 text-lg font-semibold whitespace-nowrap text-layer-accent transition-colors hover:bg-layer-accent/15 focus-visible:outline-2 focus-visible:outline-layer-accent aria-[current]:bg-layer aria-[current]:text-layer-text sm:min-w-11 2xl:px-3 2xl:text-xl"
+            >
+              <span class="font-extrabold">{layer.number}</span>
+              <span class="hidden xl:inline">{layer.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,61 @@
+---
+import Chip from './Chip.astro';
+import { GRID_COLUMNS, scatter } from '../data/scatter';
+
+interface Props {
+  layerName: string;
+  chips: string[];
+}
+
+const { layerName, chips } = Astro.props;
+const field = scatter(layerName, chips);
+---
+
+<ul class="chip-field" style={`--columns: ${GRID_COLUMNS}; --rows: ${field.rowCount}`}>
+  {
+    field.chips.map(({ label, row, column, span, x, y }) => (
+      <li
+        class="cell"
+        style={`--area: ${row} / ${column} / auto / span ${span}; --left: ${x}fr; --right: ${100 - x}fr; --top: ${y}fr; --bottom: ${100 - y}fr`}
+      >
+        <div class="chip" data-layer-chip>
+          <Chip label={label} />
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* Telefon și tabletă: grilă ordonată, în ordinea din layers.ts. */
+  .chip-field {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .chip {
+    height: 100%;
+  }
+
+  @media (width >= 64rem) {
+    .chip-field {
+      grid-template-rows: repeat(var(--rows), 1fr);
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+      align-content: stretch;
+    }
+
+    /* Chip-ul stă lângă mijlocul celulei, împins puțin de spațiile din jur. */
+    .cell {
+      display: grid;
+      grid-area: var(--area);
+      grid-template-rows: var(--top) auto var(--bottom);
+      grid-template-columns: var(--left) auto var(--right);
+    }
+
+    .chip {
+      grid-area: 2 / 2;
+    }
+  }
+</style>

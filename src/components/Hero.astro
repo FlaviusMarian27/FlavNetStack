@@ -1,0 +1,41 @@
+---
+import NetworkBackground from './NetworkBackground.astro';
+import { layers, layerStyle } from '../data/layers';
+---
+
+<section
+  id="acasa"
+  class="screen-section relative isolate flex flex-col items-center justify-center overflow-hidden bg-night px-5 text-center"
+>
+  <NetworkBackground />
+
+  <h1 data-hero="title" class="font-wide text-hero leading-none font-extrabold tracking-tight">
+    Flav<span class="text-accent">NetStack</span>
+  </h1>
+
+  <p data-hero="text" class="mt-6 text-2xl text-balance text-muted sm:text-3xl 2xl:mt-8 2xl:text-4xl">
+    Teoria rețelelor, strat cu strat, pe modelul OSI.
+  </p>
+
+  <div class="mt-12 flex gap-2 sm:gap-3 2xl:mt-16" aria-hidden="true">
+    {
+      layers.map((layer) => (
+        <span data-hero="dash" class="h-1.5 w-8 bg-layer sm:w-14" style={layerStyle(layer)} />
+      ))
+    }
+  </div>
+
+  <p data-hero="text" class="mt-12 text-xl font-medium sm:text-2xl 2xl:mt-16 2xl:text-3xl">
+    Coboară prin stivă
+  </p>
+  <div data-hero="text" class="mt-4">
+    <svg
+      data-arrow
+      viewBox="0 0 24 24"
+      class="size-10 fill-none stroke-accent stroke-2 2xl:size-12"
+      aria-hidden="true"
+    >
+      <path d="M12 3v18M5 14l7 7 7-7"></path>
+    </svg>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+---
+/** Panoul de jos al unui strat: direcția, structura datelor și ce adaugă stratul. */
+import EncapsulationBar from './EncapsulationBar.astro';
+import type { Layer } from '../data/layers';
+
+interface Props {
+  layer: Layer;
+}
+
+const { layer } = Astro.props;
+---
+
+<figure
+  data-encapsulation={layer.number}
+  class="panel grid gap-5 rounded-t-2xl border-t-2 border-layer bg-layer/8 p-6 lg:items-center lg:gap-8 2xl:px-8"
+>
+  <div>
+    <p class="flex items-center gap-[0.35em] text-lead leading-tight font-bold text-coal">
+      <span data-direction-title>Încapsulare</span>
+      <span data-direction-arrow class="inline-block" aria-hidden="true">↓</span>
+    </p>
+    <p data-direction-hint class="mt-1 text-small leading-tight lg:whitespace-nowrap">
+      de la stratul 7 spre 1
+    </p>
+  </div>
+
+  <EncapsulationBar layer={layer} />
+
+  <figcaption>
+    <strong class="block text-pdu leading-none font-extrabold text-layer-ink">
+      {layer.encapsulationLabel ?? layer.pdu}
+    </strong>
+    <span class="mt-1 block text-small leading-tight text-balance">{layer.encapsulation}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Marginile au lățime fixă, ca bara să nu se miște când titlul se schimbă. */
+  @media (width >= 64rem) {
+    .panel {
+      grid-template-columns:
+        max(10.75rem, calc(var(--text-lead) * 7.8))
+        minmax(0, 1fr)
+        calc(var(--text-label) * 13);
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import { devices, links, startingLink, type DeviceType } from '../data/network';
+import { layers } from '../data/layers';
+
+/** Pictogramele sunt desenate în jurul punctului (0, 0). */
+const icons: Record<DeviceType, string> = {
+  // Cilindrul clasic de router, cu săgeți în patru direcții
+  router:
+    'M32-10v20c0 8-14 14-32 14s-32-6-32-14v-20M32-10c0 8-14 14-32 14s-32-6-32-14 14-14 32-14 32 6 32 14zM-20-10h12m-4-4 4 4-4 4M20-10h-12m4-4-4 4 4 4',
+  switch: 'M-36-16h72v32h-72zM-24-5h44m-6-5 6 5-5 5M24 6h-44m6-5-6 5 6 5',
+  server: 'M-20-32h40v64h-40zM-20-11h40M-20 10h40M-12-21h10M-12 0h10M-12 21h10M11-21h1M11 0h1M11 21h1',
+  pc: 'M-30-26h60v40h-60zM0 14v12M-14 26h28',
+  laptop: 'M-24-22h48v34h-48zM-34 20h68l-8-8h-52z',
+  ap: 'M-26 10h52v14h-52zM-16 17h1M-7-2a10 10 0 0 1 14 0M-15-11a21 21 0 0 1 30 0M-23-20a32 32 0 0 1 46 0',
+};
+
+// Câte un pachet pentru fiecare strat, plus câteva neutre.
+const packetColors = [
+  ...layers.map((layer) => layer.colors.accent),
+  ...Array<string>(4).fill('var(--color-ink)'),
+];
+
+/** Pozițiile de pornire: la mijlocul legăturilor, deci rețeaua arată bine și fără animație. */
+const packets = packetColors.map((color, i) => {
+  const link = startingLink(i);
+  const from = devices[link.from];
+  const to = devices[link.to];
+  return { color, x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+});
+---
+
+<svg
+  data-network
+  class="absolute inset-0 -z-10 size-full"
+  viewBox="0 0 1600 900"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+>
+  <g class="fill-none stroke-ink" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+    {
+      links.map(({ from, to, wireless }) => (
+        <line
+          x1={devices[from].x}
+          y1={devices[from].y}
+          x2={devices[to].x}
+          y2={devices[to].y}
+          stroke-width="1.5"
+          stroke-dasharray={wireless ? '2 10' : undefined}
+        />
+      ))
+    }
+  </g>
+
+  <g opacity="0.7">
+    {packets.map(({ color, x, y }) => <circle data-packet cx={x} cy={y} r="5" style={`fill: ${color}`} />)}
+  </g>
+
+  {/* Umplutura opacă ascunde liniile și pachetele care ajung sub pictogramă. */}
+  <g class="fill-night stroke-ink" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    {
+      Object.entries(devices).map(([id, { type, x, y }]) => (
+        <g transform={`translate(${x} ${y})`}>
+          <g data-device={id}>
+            <path d={icons[type]} stroke-opacity="0.35" />
+          </g>
+        </g>
+      ))
+    }
+  </g>
+</svg>

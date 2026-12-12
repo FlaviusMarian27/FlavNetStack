@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import LayerSection from '../components/LayerSection.astro';
+import { layers } from '../data/layers';
+---
+
+<BaseLayout
+  title="FlavNetStack: rețelistică pe modelul OSI"
+  description="Teorie de rețelistică în limba română, organizată pe cele 7 straturi ale modelului OSI."
+>
+  <main>
+    <Hero />
+    {layers.map((layer) => <LayerSection layer={layer} />)}
+  </main>
+</BaseLayout>
