@@ -117,7 +117,8 @@ export const layers: Layer[] = [
     chips: [
       'UTP', 'Cat5e/Cat6', 'RJ-45', 'Straight-through vs Crossover', 'Fibră optică',
       'Single-mode', 'Multimode', 'Unde radio', 'Codificare', 'Lățime de bandă', 'Throughput',
-      'Hub', 'Repeater',
+      'Hub', 'Repeater', 'SPI', 'I2C', 'Nivelul fizic 802.3 (Ethernet)',
+      'Nivelul fizic 802.11 (Wi-Fi)', 'Nivelul fizic 802.15.4 (ZigBee)',
     ],
   },
 ];
