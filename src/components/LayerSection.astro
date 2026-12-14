@@ -1,7 +1,7 @@
 ---
 import ChipField from './ChipField.astro';
 import EncapsulationPanel from './EncapsulationPanel.astro';
-import { layerId, layerPagePath, layerStyle, type Layer } from '../data/layers';
+import { layerId, layerPagePath, layerStyle, sitePath, type Layer } from '../data/layers';
 
 interface Props {
   layer: Layer;
@@ -9,7 +9,7 @@ interface Props {
 
 const { layer } = Astro.props;
 const id = layerId(layer);
-const pageUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${layerPagePath(layer)}`;
+const pageUrl = sitePath(layerPagePath(layer));
 ---
 
 <section
@@ -67,7 +67,7 @@ const pageUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${layerPagePath(
       </p>
     </div>
 
-    <ChipField layerName={layer.name} chips={layer.chips} />
+    <ChipField layer={layer} />
     </div>
 
     <EncapsulationPanel layer={layer} />

@@ -1,13 +1,23 @@
 ---
-import { layers, layerId, layerStyle } from '../data/layers';
+import { layers, layerId, layerStyle, sitePath } from '../data/layers';
+
+interface Props {
+  /** Pe Home linkurile sunt ancore; pe celelalte pagini duc înapoi la Home. */
+  onHome?: boolean;
+  /** Stratul paginii curente, evidențiat în bară. */
+  currentLayer?: number;
+}
+
+const { onHome = true, currentLayer } = Astro.props;
+const home = onHome ? '' : sitePath();
 ---
 
 <header
   class="fixed inset-x-0 top-0 z-10 flex h-(--nav-height) items-center justify-between gap-2 border-b border-line bg-night px-3 sm:px-6 2xl:px-12"
 >
   <a
-    href="#acasa"
-    aria-label="FlavNetStack, sus la început"
+    href={onHome ? '#acasa' : home}
+    aria-label={onHome ? 'FlavNetStack, sus la început' : 'FlavNetStack, înapoi la pagina principală'}
     class="flex shrink-0 items-center gap-3 rounded-sm text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent 2xl:text-3xl"
   >
     <svg viewBox="0 0 20 18" class="h-6 w-7 fill-accent" aria-hidden="true">
@@ -24,8 +34,9 @@ import { layers, layerId, layerStyle } from '../data/layers';
         layers.map((layer) => (
           <li style={layerStyle(layer)}>
             <a
-              href={`#${layerId(layer)}`}
+              href={`${home}#${layerId(layer)}`}
               data-nav-link={layerId(layer)}
+              aria-current={layer.number === currentLayer ? 'true' : undefined}
               aria-label={`Stratul ${layer.number}, ${layer.name}`}
               class="flex h-11 min-w-9 items-center justify-center gap-2 rounded-md px-2 text-lg font-semibold whitespace-nowrap text-layer-accent transition-colors hover:bg-layer-accent/15 focus-visible:outline-2 focus-visible:outline-layer-accent aria-[current]:bg-layer aria-[current]:text-layer-text sm:min-w-11 2xl:px-3 2xl:text-xl"
             >

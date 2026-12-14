@@ -1,14 +1,18 @@
 ---
 import Chip from './Chip.astro';
 import { GRID_COLUMNS, scatter } from '../data/scatter';
+import { chipPagePath, sitePath, type Layer } from '../data/layers';
 
 interface Props {
-  layerName: string;
-  chips: string[];
+  layer: Layer;
 }
 
-const { layerName, chips } = Astro.props;
-const field = scatter(layerName, chips);
+const { layer } = Astro.props;
+const field = scatter(layer.name, layer.chips);
+const href = (label: string) => {
+  const path = chipPagePath(layer, label);
+  return path && sitePath(path);
+};
 ---
 
 <ul class="chip-field" style={`--columns: ${GRID_COLUMNS}; --rows: ${field.rowCount}`}>
@@ -19,7 +23,7 @@ const field = scatter(layerName, chips);
         style={`--area: ${row} / ${column} / auto / span ${span}; --left: ${x}fr; --right: ${100 - x}fr; --top: ${y}fr; --bottom: ${100 - y}fr`}
       >
         <div class="chip" data-layer-chip>
-          <Chip label={label} />
+          <Chip label={label} href={href(label)} />
         </div>
       </li>
     ))

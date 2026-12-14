@@ -6,9 +6,11 @@ import Navbar from '../components/Navbar.astro';
 interface Props {
   title: string;
   description: string;
+  onHome?: boolean;
+  currentLayer?: number;
 }
 
-const { title, description } = Astro.props;
+const { title, description, onHome, currentLayer } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -32,13 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </script>
   </head>
   <body class="bg-night pt-(--nav-height) font-sans text-ink antialiased">
-    <Navbar />
+    <Navbar onHome={onHome} currentLayer={currentLayer} />
     <slot />
-    <script>
-      import '../scripts/animations';
-      import '../scripts/encapsulation';
-      import '../scripts/network';
-      import '../scripts/section-wheel';
-    </script>
   </body>
 </html>

@@ -25,6 +25,8 @@ export interface Layer {
   /** Ce face stratul cu datele, pentru panoul de încapsulare. */
   encapsulation: string;
   chips: string[];
+  /** Chip-urile care au pagină proprie: nume → partea din adresă, /straturi/<slug>/<pagină>/ */
+  chipPages?: Record<string, string>;
 }
 
 /** De sus în jos, exact în ordinea în care apar pe pagină. */
@@ -129,6 +131,7 @@ export const layers: Layer[] = [
       'Hub', 'Repeater', 'SPI', 'I2C', 'Nivelul fizic 802.3 (Ethernet)',
       'Nivelul fizic 802.11 (Wi-Fi)', 'Nivelul fizic 802.15.4 (ZigBee)',
     ],
+    chipPages: { 'Cablu coaxial': 'cablu-coaxial' },
   },
 ];
 
@@ -137,6 +140,15 @@ export const layerId = (layer: Layer) => `strat-${layer.number}`;
 
 /** Adresa paginii stratului, relativă la baza site-ului. Paginile nu există încă. */
 export const layerPagePath = (layer: Layer) => `straturi/${layer.slug}/`;
+
+/** Pagina unui chip, dacă are una. */
+export const chipPagePath = (layer: Layer, chip: string) => {
+  const page = layer.chipPages?.[chip];
+  return page ? `${layerPagePath(layer)}${page}/` : undefined;
+};
+
+/** Adresa completă, cu `base` din astro.config (site-ul stă în /FlavNetStack/). */
+export const sitePath = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 
 /** Culorile stratului ca variabile CSS, de pus pe atributul `style`. */
 export const layerStyle = ({ colors }: Layer) =>

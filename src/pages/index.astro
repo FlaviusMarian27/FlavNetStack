@@ -14,3 +14,11 @@ import { layers } from '../data/layers';
     {layers.map((layer) => <LayerSection layer={layer} />)}
   </main>
 </BaseLayout>
+
+{/* Scripturile țin doar de Home: hero, secțiunile straturilor și scroll-ul pe secțiuni. */}
+<script>
+  import '../scripts/animations';
+  import '../scripts/encapsulation';
+  import '../scripts/network';
+  import '../scripts/section-wheel';
+</script>

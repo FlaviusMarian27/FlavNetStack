@@ -1,0 +1,53 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { layers } from '../../../data/layers';
+import busNetwork from '../../../assets/fizic/retea-magistrala-coaxial.png';
+import cableStructure from '../../../assets/fizic/structura-cablu-coaxial.png';
+import interference from '../../../assets/fizic/interferente-cablu-coaxial.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+---
+
+<TopicLayout
+  layer={layer}
+  title="Cablul coaxial"
+  description="Cablul coaxial în primele rețele locale: topologia magistrală, problemele ei și structura cablului."
+>
+  <p>
+    Primele rețele locale foloseau <strong>cablul coaxial</strong>, cu toate calculatoarele conectate pe același cablu,
+    într-o <strong>topologie de tip magistrală (<em lang="en">bus</em>)</strong>.
+  </p>
+  <p>
+    Principala problemă era <strong><em lang="en">single point of failure</em></strong>: dacă cablul se rupea sau o placă de rețea
+    se defecta, comunicația se oprea în toată rețeaua.
+  </p>
+  <p>
+    Comunicația se făcea doar prin <strong><em lang="en">broadcast</em></strong>, fără control, așa că fiecare mesaj ajungea la
+    toate calculatoarele, chiar dacă doar două dintre ele comunicau.
+  </p>
+
+  <TopicFigure
+    src={cableStructure}
+    alt="Structura unui cablu coaxial RG6, din interior spre exterior: conductor central din cupru, izolator dielectric, folie de aluminiu pentru ecranare, tresă metalică împletită și manta exterioară din PVC."
+  />
+
+  <p>
+    <strong>Securitatea era slabă</strong>, pentru că oricine se conecta pe cablu <strong>vedea tot traficul</strong> și se putea da ușor drept alt
+    calculator (<strong><em lang="en">spoofing</em></strong>).
+  </p>
+
+  <TopicFigure
+    src={busNetwork}
+    alt="Rețea în magistrală: patru calculatoare legate pe același cablu coaxial. Un atacator conectat pe cablu citește mesajele care trec și trimite mesaje dându-se drept alt calculator."
+    bordered
+  />
+
+  <p>Rețeaua era <strong>instabilă</strong>, deoarece semnalul era afectat de <strong>perturbațiile electromagnetice</strong>.</p>
+
+  <TopicFigure
+    src={interference}
+    alt="Perturbații electromagnetice pe un cablu coaxial: un motor, un transformator, cabluri de curent și o lampă fluorescentă emit zgomot, semnalul de pe cablu se deformează, mesajele se strică, iar ecranele calculatoarelor arată erori."
+    bordered
+  />
+</TopicLayout>
