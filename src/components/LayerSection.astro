@@ -1,7 +1,7 @@
 ---
 import ChipField from './ChipField.astro';
 import EncapsulationPanel from './EncapsulationPanel.astro';
-import { layerId, layerStyle, type Layer } from '../data/layers';
+import { layerId, layerPagePath, layerStyle, type Layer } from '../data/layers';
 
 interface Props {
   layer: Layer;
@@ -9,6 +9,7 @@ interface Props {
 
 const { layer } = Astro.props;
 const id = layerId(layer);
+const pageUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${layerPagePath(layer)}`;
 ---
 
 <section
@@ -37,7 +38,20 @@ const id = layerId(layer);
         data-layer-title
         class="font-wide mt-5 text-title leading-none font-bold text-coal tracking-tight lg:mt-[3svh]"
       >
-        {layer.name}
+        {/* Hover-ul folosește `scale`, nu `transform`: titlul e animat de GSAP. */}
+        <a
+          href={pageUrl}
+          class="group -mx-[0.15em] inline-flex items-center gap-[0.3em] rounded-2xl px-[0.15em] pb-[0.08em] transition-[background-color,scale] duration-200 hover:scale-102 hover:bg-layer/12 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-layer motion-reduce:transition-none motion-reduce:hover:scale-100"
+        >
+          <span>{layer.name}</span>
+          <svg
+            viewBox="0 0 24 24"
+            class="size-[0.55em] shrink-0 self-end mb-[0.12em] rounded-full bg-layer fill-none stroke-layer-text p-[0.1em] stroke-[2.5]"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
       </h2>
       <p data-layer-text lang="en" class="mt-2 text-lead">{layer.englishName}</p>
       <p data-layer-text class="mt-4 max-w-[36ch] text-lead leading-snug text-pretty lg:mt-[3svh]">

@@ -14,6 +14,8 @@ export interface LayerColors {
 export interface Layer {
   number: number;
   name: string;
+  /** Partea din adresa paginii stratului: /straturi/<slug>/ */
+  slug: string;
   englishName: string;
   colors: LayerColors;
   pdu: string;
@@ -30,6 +32,7 @@ export const layers: Layer[] = [
   {
     number: 7,
     name: 'Aplicație',
+    slug: 'aplicatie',
     englishName: 'Application',
     colors: { main: '#5B4B8A', onMain: '#FFFFFF', ink: '#5B4B8A', accent: '#A897DB' },
     pdu: 'Date',
@@ -43,6 +46,7 @@ export const layers: Layer[] = [
   {
     number: 6,
     name: 'Prezentare',
+    slug: 'prezentare',
     englishName: 'Presentation',
     colors: { main: '#3E5F8A', onMain: '#FFFFFF', ink: '#3E5F8A', accent: '#86A9D6' },
     pdu: 'Date',
@@ -55,6 +59,7 @@ export const layers: Layer[] = [
   {
     number: 5,
     name: 'Sesiune',
+    slug: 'sesiune',
     englishName: 'Session',
     colors: { main: '#2A6C67', onMain: '#FFFFFF', ink: '#2A6C67', accent: '#63B5AD' },
     pdu: 'Date',
@@ -68,6 +73,7 @@ export const layers: Layer[] = [
   {
     number: 4,
     name: 'Transport',
+    slug: 'transport',
     englishName: 'Transport',
     colors: { main: '#426840', onMain: '#FFFFFF', ink: '#426840', accent: '#8FBA88' },
     pdu: 'Segment',
@@ -81,6 +87,7 @@ export const layers: Layer[] = [
   {
     number: 3,
     name: 'Rețea',
+    slug: 'retea',
     englishName: 'Network',
     colors: { main: '#D9B54A', onMain: '#2A1A10', ink: '#7A5C10', accent: '#D9B54A' },
     pdu: 'Pachet',
@@ -95,6 +102,7 @@ export const layers: Layer[] = [
   {
     number: 2,
     name: 'Legătură de date',
+    slug: 'legatura-de-date',
     englishName: 'Data Link',
     colors: { main: '#CF8046', onMain: '#2A1A10', ink: '#A04F1C', accent: '#DB925C' },
     pdu: 'Cadru',
@@ -108,6 +116,7 @@ export const layers: Layer[] = [
   {
     number: 1,
     name: 'Fizic',
+    slug: 'fizic',
     englishName: 'Physical',
     colors: { main: '#A0433B', onMain: '#FFFFFF', ink: '#A0433B', accent: '#DE857C' },
     pdu: 'Bit',
@@ -125,6 +134,9 @@ export const layers: Layer[] = [
 
 /** Ancora secțiunii, folosită atât de navbar, cât și de secțiune. */
 export const layerId = (layer: Layer) => `strat-${layer.number}`;
+
+/** Adresa paginii stratului, relativă la baza site-ului. Paginile nu există încă. */
+export const layerPagePath = (layer: Layer) => `straturi/${layer.slug}/`;
 
 /** Culorile stratului ca variabile CSS, de pus pe atributul `style`. */
 export const layerStyle = ({ colors }: Layer) =>
