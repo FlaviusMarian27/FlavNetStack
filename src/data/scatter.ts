@@ -50,13 +50,16 @@ function shuffle<T>(items: T[], random: () => number): T[] {
   return result;
 }
 
-/** Câte coloane îi trebuie unui chip. */
-function columnsFor(label: string): number {
+/** Câte coloane îi trebuie unui chip. `scale` < 1 = chip cu text mai mic, deci mai îngust. */
+function columnsFor(label: string, scale: number): number {
   const width = [...label].reduce(
     (sum, char) => sum + (/[A-Z0-9]/.test(char) ? WIDE_CHAR : NARROW_CHAR),
     CHIP_PADDING,
   );
-  return Math.min(GRID_COLUMNS, Math.ceil((width + COLUMN_GAP) / (COLUMN_WIDTH + COLUMN_GAP)));
+  return Math.min(
+    GRID_COLUMNS,
+    Math.ceil((width * scale + COLUMN_GAP) / (COLUMN_WIDTH + COLUMN_GAP)),
+  );
 }
 
 interface Cell {
@@ -67,9 +70,30 @@ interface Cell {
 
 const usedColumns = (row: Cell[]) => row.reduce((sum, cell) => sum + cell.span, 0);
 
+/** Peste atâtea rânduri, stratul nu mai încape pe un ecran de laptop. */
+const MAX_ROWS = 6;
+/** Cât de mic poate ajunge textul chip-urilor față de mărimea normală. */
+const MIN_SCALE = 0.75;
+
+/**
+ * Așază chip-urile. Dacă la mărimea normală ies prea multe rânduri, micșorează chip-urile
+ * în pași mici până încap în `MAX_ROWS`. `scale` spune cât de mic e textul (1 = normal).
+ */
 export function scatter(layerName: string, labels: string[]) {
+  let scale = 1;
+  let field = place(layerName, labels, scale);
+  while (field.rowCount > MAX_ROWS && scale > MIN_SCALE) {
+    scale = Math.round((scale - 0.05) * 100) / 100;
+    field = place(layerName, labels, scale);
+  }
+  return { ...field, scale };
+}
+
+function place(layerName: string, labels: string[], scale: number) {
   const random = seededRandom(layerName);
-  const cells = labels.map((label, order): Cell => ({ label, order, span: columnsFor(label) }));
+  const cells = labels.map(
+    (label, order): Cell => ({ label, order, span: columnsFor(label, scale) }),
+  );
 
   const rowCount = Math.max(MIN_ROWS, Math.ceil(usedColumns(cells) / GRID_COLUMNS));
   const rows: Cell[][] = Array.from({ length: rowCount }, () => []);

@@ -1,7 +1,7 @@
 ---
 interface Props {
   label: string;
-  /** Dacă chip-ul are pagină proprie, devine link și primește o săgeată. */
+  /** Dacă chip-ul are pagină proprie, devine link. */
   href?: string;
 }
 
@@ -13,18 +13,11 @@ const Tag = href ? 'a' : 'span';
 <Tag
   href={href}
   class:list={[
-    'flex h-full min-h-11 items-center justify-center gap-[0.35em] rounded-xl bg-layer px-[0.7em] py-[0.3em] text-center text-chip leading-tight font-semibold text-layer-text shadow-[0_2px_6px_rgb(28_28_30/0.2)] transition-[scale,background-color] duration-200 hover:scale-105 hover:bg-[color-mix(in_srgb,var(--layer),black_8%)] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:px-[0.85em] lg:py-[min(0.42em,calc(3.2svh-14px))]',
+    'flex h-full min-h-11 items-center justify-center rounded-xl bg-layer px-[0.7em] py-[0.3em] text-center text-chip leading-tight font-semibold text-layer-text shadow-[0_2px_6px_rgb(28_28_30/0.2)] transition-[scale,background-color] duration-200 hover:scale-105 hover:bg-[color-mix(in_srgb,var(--layer),black_8%)] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:px-[0.85em] lg:py-[min(0.42em,calc(3.2svh-14px))]',
     href
       ? 'focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-layer'
       : 'cursor-default',
   ]}
 >
   {label}
-  {
-    href && (
-      <svg viewBox="0 0 24 24" class="size-[0.8em] shrink-0 fill-none stroke-current stroke-[2.75]" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
-    )
-  }
 </Tag>

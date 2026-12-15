@@ -15,7 +15,10 @@ const href = (label: string) => {
 };
 ---
 
-<ul class="chip-field" style={`--columns: ${GRID_COLUMNS}; --rows: ${field.rowCount}`}>
+<ul
+  class="chip-field"
+  style={`--columns: ${GRID_COLUMNS}; --rows: ${field.rowCount}; --chip-scale: ${field.scale}`}
+>
   {
     field.chips.map(({ label, row, column, span, x, y }) => (
       <li
@@ -60,6 +63,11 @@ const href = (label: string) => {
 
     .chip {
       grid-area: 2 / 2;
+    }
+
+    /* Straturile cu multe chip-uri le primesc mai mici, ca să încapă pe ecran (vezi scatter.ts). */
+    .chip > :global(*) {
+      font-size: calc(var(--text-chip) * var(--chip-scale));
     }
   }
 </style>
