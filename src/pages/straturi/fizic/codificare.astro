@@ -1,0 +1,33 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import lineCoding from '../../../assets/fizic/codificare-nrz-manchester.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const page = (chip: string) => sitePath(chipPagePath(layer, chip));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Codificare"
+  description="Codificarea de linie: cum transformă stratul fizic biții în semnale, NRZ vs Manchester și sincronizarea dintre emițător și receptor."
+>
+  <p>
+    <strong>Codificarea</strong> este procesul prin care stratul fizic <strong>transformă biții în semnale</strong> care pot fi transmise pe mediu: <strong>impulsuri electrice</strong> pe cupru, <strong>impulsuri de lumină</strong> pe <a href={page('Fibră optică')}>fibră</a> sau <strong><a href={page('Unde radio')}>unde radio</a></strong> în wireless.
+  </p>
+  <p>
+    Fiecare metodă de codificare stabilește <strong>cum se reprezintă un 0 și un 1</strong>, de exemplu prin <strong>niveluri diferite de tensiune</strong> (<strong>NRZ</strong>) sau prin <strong>tranziții</strong> de la un nivel la altul (<strong>Manchester</strong>, folosit la Ethernet de 10 Mbps).
+  </p>
+
+  <TopicFigure
+    src={lineCoding}
+    alt="NRZ și Manchester pentru aceeași secvență de biți, 1011001, sub semnalul de ceas. NRZ ține un nivel constant pe toată durata fiecărui bit. Manchester are o tranziție la mijlocul fiecărui bit, în sus pentru 1 și în jos pentru 0, ceea ce îl face auto-sincronizat."
+    bordered
+  />
+
+  <p>
+    O codificare bună ajută și la <strong>sincronizarea</strong> dintre <strong>emițător</strong> și <strong>receptor</strong>, pentru ca acesta să știe exact <strong>unde începe și unde se termină fiecare bit</strong>.
+  </p>
+</TopicLayout>

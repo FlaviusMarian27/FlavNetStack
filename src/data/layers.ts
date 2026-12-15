@@ -145,6 +145,7 @@ export const layers: Layer[] = [
       Throughput: 'throughput',
       SPI: 'spi',
       I2C: 'i2c',
+      Codificare: 'codificare',
       Hub: 'hub',
       Repeater: 'repeater',
     },
