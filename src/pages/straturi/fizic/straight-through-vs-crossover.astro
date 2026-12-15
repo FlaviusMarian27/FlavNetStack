@@ -1,0 +1,39 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import cableTypes from '../../../assets/fizic/straight-through-vs-crossover.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const rj45Page = sitePath(chipPagePath(layer, 'RJ-45'));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Straight-through vs Crossover"
+  description="Cablul straight-through și cablul crossover: cum se sertizează, ce dispozitive leagă și ce face Auto-MDIX."
+>
+  <p>
+    Un cablu <strong><em lang="en">straight-through</em></strong> are ambele capete sertizate după <strong>același standard</strong> (T568B–T568B sau T568A–T568A).
+  </p>
+  <p>
+    Se folosește pentru a conecta <strong>dispozitive de tipuri diferite</strong>, de exemplu calculator–switch sau switch–router.
+  </p>
+  <p>
+    Un cablu <strong><em lang="en">crossover</em></strong> are un capăt sertizat după <strong><a href={rj45Page}>T568A</a></strong> și celălalt după <strong><a href={rj45Page}>T568B</a></strong>, astfel încât <strong>perechile de transmisie și recepție sunt inversate</strong>.
+  </p>
+  <p>
+    Se folosește pentru a conecta <strong>dispozitive de același tip</strong>, de exemplu calculator–calculator, switch–switch sau calculator–router direct.
+  </p>
+
+  <TopicFigure
+    src={cableTypes}
+    alt="Cablu straight-through și cablu crossover. Straight-through: T568B la ambele capete, pinul 1 merge la pinul 1 și tot așa până la 8, pentru un calculator legat la un switch. Crossover: T568A la un capăt și T568B la celălalt, pinii 1 și 2 se încrucișează cu 3 și 6, pentru două calculatoare legate direct."
+    bordered
+  />
+
+  <p>
+    În prezent, majoritatea echipamentelor au funcția <strong><em lang="en">Auto-MDIX</em></strong>, care detectează automat tipul de cablu, așa că de obicei merge oricare dintre ele.
+  </p>
+</TopicLayout>

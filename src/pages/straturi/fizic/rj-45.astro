@@ -1,12 +1,12 @@
 ---
 import TopicLayout from '../../../layouts/TopicLayout.astro';
 import TopicFigure from '../../../components/TopicFigure.astro';
-import { layers } from '../../../data/layers';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
 import wiringStandards from '../../../assets/fizic/rj45-t568a-t568b.png';
-import cableTypes from '../../../assets/fizic/straight-through-vs-crossover.png';
 import crimpingTool from '../../../assets/fizic/cleste-sertizat-rj45.png';
 
 const layer = layers.find((item) => item.slug === 'fizic')!;
+const cablesPage = sitePath(chipPagePath(layer, 'Straight-through vs Crossover'));
 ---
 
 {/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
@@ -32,17 +32,11 @@ const layer = layers.find((item) => item.slug === 'fizic')!;
   />
 
   <p>
-    Dacă ambele capete ale cablului folosesc același standard, cablul este <strong><em lang="en">straight-through</em></strong> și leagă <strong>dispozitive diferite</strong>, de exemplu un calculator de un switch.
+    Dacă ambele capete ale cablului folosesc același standard, cablul este <strong><a href={cablesPage}><em lang="en">straight-through</em></a></strong> și leagă <strong>dispozitive diferite</strong>, de exemplu un calculator de un switch.
   </p>
   <p>
-    Dacă un capăt folosește T568A și celălalt T568B, cablul este <strong><em lang="en">crossover</em></strong> și leagă <strong>dispozitive de același tip</strong>, de exemplu două calculatoare direct între ele.
+    Dacă un capăt folosește T568A și celălalt T568B, cablul este <strong><a href={cablesPage}><em lang="en">crossover</em></a></strong> și leagă <strong>dispozitive de același tip</strong>, de exemplu două calculatoare direct între ele.
   </p>
-
-  <TopicFigure
-    src={cableTypes}
-    alt="Cablu straight-through și cablu crossover. Straight-through: T568B la ambele capete, pinul 1 merge la pinul 1 și tot așa până la 8, pentru un calculator legat la un switch. Crossover: T568A la un capăt și T568B la celălalt, pinii 1 și 2 se încrucișează cu 3 și 6, pentru două calculatoare legate direct."
-    bordered
-  />
 
   <p>
     Conectorul se montează pe cablu cu un <strong>clește de sertizat</strong>, după ce firele sunt aranjate în ordinea standardului ales.
