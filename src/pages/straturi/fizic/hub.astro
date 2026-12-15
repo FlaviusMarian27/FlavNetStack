@@ -1,0 +1,53 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import starNetwork from '../../../assets/fizic/retea-stea-hub.png';
+import rj45Wiring from '../../../assets/fizic/rj45-t568a-t568b.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+---
+
+<TopicLayout
+  layer={layer}
+  title="Rețea cu hub"
+  description="Rețeaua cu hub: topologia stea, cablul torsadat cu RJ-45 și problemele pe care hub-ul nu le rezolvă."
+>
+  <p>
+    <a href={sitePath(chipPagePath(layer, 'Cablu coaxial'))}>Cablul coaxial</a> a fost înlocuit cu <strong>cablul cu 4 perechi torsadate</strong>, cu <strong>conectori RJ-45</strong>, iar toate calculatoarele se conectează la un <strong>hub</strong>, rezultând o <strong>topologie de tip stea</strong>.
+  </p>
+
+  <TopicFigure
+    src={starNetwork}
+    alt="Rețea în stea: opt calculatoare legate fiecare prin câte un cablu torsadat cu conectori RJ-45 la un hub aflat în centru, iar mesajele trec prin hub."
+    bordered
+  />
+
+  <p>
+    Această schimbare rezolvă problema de <strong><em lang="en">single point of failure</em></strong>, pentru că o
+    defecțiune afectează doar calculatorul cu probleme, nu întreaga rețea.
+  </p>
+  <p>
+    <strong>Cablul torsadat</strong> reduce și efectul <strong>perturbațiilor electromagnetice</strong>, așa că
+    rețeaua devine mai stabilă.
+  </p>
+
+  <TopicFigure
+    src={rj45Wiring}
+    alt="Ordinea firelor în conectorul RJ-45 după standardele T568A și T568B. T568A, pinii 1–8: alb-verde, verde, alb-portocaliu, albastru, alb-albastru, portocaliu, alb-maro, maro. T568B, pinii 1–8: alb-portocaliu, portocaliu, alb-verde, albastru, alb-albastru, verde, alb-maro, maro."
+    bordered
+  />
+
+  <p>
+    Hub-ul este un <strong>echipament activ</strong> care lucrează la <strong>stratul 1 OSI</strong>, doar la nivel
+    electric, fără nicio „inteligență”.
+  </p>
+  <p>
+    Hub-ul nu rezolvă însă <strong>problema traficului</strong>: toate calculatoarele împart același mediu de
+    transmisie, cunoscut sub numele de <strong>domeniu de coliziune</strong>, așa că orice pachet, fie el <em lang="en">unicast</em>, <em lang="en">multicast</em> sau <em lang="en">broadcast</em>, ajunge la <strong>toate calculatoarele</strong>.
+  </p>
+  <p>
+    Nici <strong>problema spionării</strong> nu dispare, pentru că un calculator conectat la oricare port al hub-ului
+    poate asculta tot ce vorbesc celelalte porturi, cu posibilitate de <strong><em lang="en">spoofing</em></strong>.
+  </p>
+</TopicLayout>

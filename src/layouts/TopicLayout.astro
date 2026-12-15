@@ -60,6 +60,25 @@ const backUrl = sitePath(`#${layerId(layer)}`);
     color: var(--color-coal);
   }
 
+  /* Linkurile din text, spre alte pagini: culoarea stratului, subliniate. */
+  .topic :global(p a) {
+    font-weight: 600;
+    color: var(--layer-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+    border-radius: 0.25rem;
+  }
+
+  .topic :global(p a:hover) {
+    text-decoration-thickness: 0.14em;
+  }
+
+  .topic :global(p a:focus-visible) {
+    outline: 3px solid var(--layer);
+    outline-offset: 3px;
+  }
+
   @media (width >= 40rem) {
     .topic {
       --gutter: 2.5rem;
