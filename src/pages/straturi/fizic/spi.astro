@@ -1,0 +1,33 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import spiImage from '../../../assets/fizic/spi.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const i2cPage = sitePath(chipPagePath(layer, 'I2C'));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="SPI (Serial Peripheral Interface)"
+  description="SPI: interfață serială master–slave pe 4 linii (SCLK, MOSI, MISO, CS), rapidă și full-duplex."
+>
+  <p>
+    <strong>SPI</strong> este o <strong>interfață serială</strong> folosită pe <strong>distanțe foarte scurte</strong>, între un <strong>microcontroler</strong> și componente precum senzori, afișaje sau carduri SD.
+  </p>
+  <p>
+    Comunicația este de tip <strong><em lang="en">master–slave</em></strong> și folosește <strong>4 linii</strong>: <strong>SCLK</strong> (ceas), <strong>MOSI</strong>, <strong>MISO</strong> (date în fiecare sens) și <strong>CS</strong> (selectarea dispozitivului).
+  </p>
+
+  <TopicFigure
+    src={spiImage}
+    alt="SPI între un master și un slave, pe 4 linii: SCLK, ceasul, și MOSI, datele de la master, merg spre slave; MISO aduce datele de la slave la master; SS sau CS selectează slave-ul. Comunicația e full-duplex."
+    bordered
+  />
+
+  <p>
+    Este <strong>rapid</strong> și <strong><em lang="en">full-duplex</em></strong>, dar fiecare dispozitiv are nevoie de <strong>propria linie CS</strong> și <strong>nu are adrese</strong>, spre deosebire de <a href={i2cPage}>I2C</a>.
+  </p>
+</TopicLayout>

@@ -1,0 +1,45 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import throughputImage from '../../../assets/fizic/throughput-vs-bandwidth.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const bandwidthPage = sitePath(chipPagePath(layer, 'Lățime de bandă'));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Throughput"
+  description="Throughput: viteza reală a datelor într-o rețea, de ce e mai mică decât lățimea de bandă și ce este goodput."
+>
+  <p>
+    <strong><em lang="en">Throughput</em></strong> reprezintă <strong>cantitatea de date transferată efectiv</strong> printr-o rețea într-un anumit interval de timp.
+  </p>
+  <p>
+    Se măsoară tot în <strong>biți pe secundă</strong> (bps, Mbps, Gbps), la fel ca <a href={bandwidthPage}>lățimea de bandă</a>, dar arată <strong>viteza reală</strong>, nu pe cea teoretică.
+  </p>
+  <p>
+    <em lang="en">Throughput</em>-ul este aproape întotdeauna <strong>mai mic decât lățimea de bandă</strong>, pentru că este influențat de mai mulți factori.
+  </p>
+  <p>
+    Printre acești factori se numără <strong>cantitatea de trafic</strong> din rețea, <strong>tipul traficului</strong>, <strong>erorile care duc la retransmisii</strong> și <strong>latența</strong>, adică întârzierea cu care datele ajung la destinație.
+  </p>
+
+  <TopicFigure
+    src={throughputImage}
+    alt="Throughput mai mic decât bandwidth: o țeavă lată, capacitatea maximă, prin care datele curg doar pe o parte din lățime, frânate de overhead, congestie, zgomot și pierderi de pachete. La ieșire, debitul real e de aproximativ 35 Mbps, iar un indicator arată circa 35% din capacitate."
+    bordered
+  />
+
+  <p>
+    Fiecare dispozitiv prin care trec datele, precum switch-uri și routere, <strong>adaugă o mică întârziere</strong> și poate reduce <em lang="en">throughput</em>-ul.
+  </p>
+  <p>
+    Există și noțiunea de <strong><em lang="en">goodput</em></strong>, care reprezintă doar <strong>datele utile</strong> transferate, fără header-ele adăugate de protocoale și fără retransmisii.
+  </p>
+  <p>
+    În analogia cu autostrada, <em lang="en">throughput</em>-ul este <strong>numărul de mașini care trec de fapt într-o oră</strong>, ținând cont de trafic, semafoare și accidente.
+  </p>
+</TopicLayout>

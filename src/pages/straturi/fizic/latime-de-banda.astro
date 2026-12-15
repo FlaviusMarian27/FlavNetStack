@@ -1,0 +1,42 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import bandwidth from '../../../assets/fizic/latime-de-banda.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const page = (chip: string) => sitePath(chipPagePath(layer, chip));
+const throughputPage = page('Throughput');
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Lățimea de bandă"
+  description="Lățimea de bandă (bandwidth): capacitatea maximă a unui mediu de transmisie, cum se măsoară și cum diferă de throughput."
+>
+  <p>
+    <strong>Lățimea de bandă</strong> (<em lang="en">bandwidth</em>) reprezintă <strong>capacitatea maximă</strong> a unui mediu de transmisie de a transporta date într-un anumit interval de timp.
+  </p>
+  <p>
+    Se măsoară în <strong>biți pe secundă (bps)</strong> și în multiplii lui: <strong>kbps</strong>, <strong>Mbps</strong> și <strong>Gbps</strong>.
+  </p>
+  <p>
+    Lățimea de bandă depinde de <strong>mediul fizic</strong> și de <strong>tehnologia folosită</strong>, de exemplu un cablu <a href={page('Cat5e/Cat6')}>Cat5e</a> suportă până la <strong>1 Gbps</strong>, iar <a href={page('Fibră optică')}>fibra optică</a> mult mai mult.
+  </p>
+  <p>
+    Ea arată doar <strong>viteza teoretică maximă</strong>, nu viteza pe care o obții efectiv în rețea.
+  </p>
+  <p>
+    Viteza reală, măsurată în practică, se numește <strong><a href={throughputPage}><em lang="en">throughput</em></a></strong> și este de obicei <strong>mai mică</strong> decât lățimea de bandă.
+  </p>
+  <p>
+    O comparație simplă: lățimea de bandă este ca <strong>numărul de benzi ale unei autostrăzi</strong>, adică arată câte mașini ar putea trece în teorie, nu câte trec de fapt.
+  </p>
+
+  <TopicFigure
+    src={bandwidth}
+    alt="Lățime de bandă mică și mare, ca drumuri: sus, un drum îngustat pe un pod, pe care mesajele și camioanele trec greu, cu un indicator la capacitate mică; jos, o autostradă lată cu multe benzi, pe care trec multe mesaje deodată, cu indicatorul la capacitate mare."
+    bordered
+  />
+</TopicLayout>

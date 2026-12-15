@@ -1,0 +1,33 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import i2cImage from '../../../assets/fizic/i2c.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const spiPage = sitePath(chipPagePath(layer, 'SPI'));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="I2C (Inter-Integrated Circuit)"
+  description="I2C: interfață serială pe 2 linii (SDA, SCL), cu adrese pentru fiecare dispozitiv, half-duplex."
+>
+  <p>
+    <strong>I2C</strong> este o <strong>interfață serială</strong> folosită pe <strong>distanțe foarte scurte</strong>, pentru conectarea unui <strong>microcontroler</strong> la senzori, memorii sau afișaje de pe aceeași placă.
+  </p>
+  <p>
+    Folosește doar <strong>2 linii</strong>, <strong>SDA</strong> (date) și <strong>SCL</strong> (ceas), iar toate dispozitivele sunt conectate <strong>pe aceleași două fire</strong>.
+  </p>
+
+  <TopicFigure
+    src={i2cImage}
+    alt="I2C cu un master și doi slave pe aceleași două fire: SCL, ceasul, și SDA, datele, ambele legate prin rezistențe la VCC. Master-ul trimite un mesaj cu adresa 0x27, iar doar slave-ul cu adresa aceea răspunde."
+    bordered
+  />
+
+  <p>
+    Fiecare dispozitiv are o <strong>adresă proprie</strong>, așa că pot fi conectate <strong>multe dispozitive cu puține fire</strong>, dar comunicația este <strong><em lang="en">half-duplex</em></strong> și <strong>mai lentă</strong> decât la <a href={spiPage}>SPI</a>.
+  </p>
+</TopicLayout>
