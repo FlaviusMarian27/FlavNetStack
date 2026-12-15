@@ -14,7 +14,7 @@ const layer = layers.find((item) => item.slug === 'fizic')!;
   description="Rețeaua cu hub: topologia stea, cablul torsadat cu RJ-45 și problemele pe care hub-ul nu le rezolvă."
 >
   <p>
-    <a href={sitePath(chipPagePath(layer, 'Cablu coaxial'))}>Cablul coaxial</a> a fost înlocuit cu <strong>cablul cu 4 perechi torsadate</strong>, cu <strong>conectori RJ-45</strong>, iar toate calculatoarele se conectează la un <strong>hub</strong>, rezultând o <strong>topologie de tip stea</strong>.
+    <a href={sitePath(chipPagePath(layer, 'Cablu coaxial'))}>Cablul coaxial</a> a fost înlocuit cu <strong>cablul cu 4 perechi torsadate</strong>, cu <strong>conectori <a href={sitePath(chipPagePath(layer, 'RJ-45'))}>RJ-45</a></strong>, iar toate calculatoarele se conectează la un <strong>hub</strong>, rezultând o <strong>topologie de tip stea</strong>.
   </p>
 
   <TopicFigure

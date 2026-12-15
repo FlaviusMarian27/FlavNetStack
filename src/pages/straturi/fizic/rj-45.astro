@@ -1,0 +1,55 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { layers } from '../../../data/layers';
+import wiringStandards from '../../../assets/fizic/rj45-t568a-t568b.png';
+import cableTypes from '../../../assets/fizic/straight-through-vs-crossover.png';
+import crimpingTool from '../../../assets/fizic/cleste-sertizat-rj45.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Conectorul RJ-45"
+  description="Conectorul RJ-45: cei 8 pini, standardele T568A și T568B, cablurile straight-through și crossover și sertizarea."
+>
+  <p>
+    <strong>RJ-45</strong> este conectorul folosit la capetele <strong>cablului cu perechi torsadate (UTP)</strong>, prin care calculatoarele, switch-urile și routerele se conectează în rețea.
+  </p>
+  <p>
+    Conectorul are <strong>8 pini</strong>, câte unul pentru fiecare fir din cele <strong>4 perechi</strong> ale cablului.
+  </p>
+  <p>
+    Ordinea firelor în conector respectă unul dintre cele două standarde, <strong>T568A</strong> sau <strong>T568B</strong>, care diferă doar prin poziția <strong>perechilor verde și portocalie</strong>.
+  </p>
+
+  <TopicFigure
+    src={wiringStandards}
+    alt="Ordinea firelor în conectorul RJ-45 după standardele T568A și T568B. T568A, pinii 1–8: alb-verde, verde, alb-portocaliu, albastru, alb-albastru, portocaliu, alb-maro, maro. T568B, pinii 1–8: alb-portocaliu, portocaliu, alb-verde, albastru, alb-albastru, verde, alb-maro, maro."
+    bordered
+  />
+
+  <p>
+    Dacă ambele capete ale cablului folosesc același standard, cablul este <strong><em lang="en">straight-through</em></strong> și leagă <strong>dispozitive diferite</strong>, de exemplu un calculator de un switch.
+  </p>
+  <p>
+    Dacă un capăt folosește T568A și celălalt T568B, cablul este <strong><em lang="en">crossover</em></strong> și leagă <strong>dispozitive de același tip</strong>, de exemplu două calculatoare direct între ele.
+  </p>
+
+  <TopicFigure
+    src={cableTypes}
+    alt="Cablu straight-through și cablu crossover. Straight-through: T568B la ambele capete, pinul 1 merge la pinul 1 și tot așa până la 8, pentru un calculator legat la un switch. Crossover: T568A la un capăt și T568B la celălalt, pinii 1 și 2 se încrucișează cu 3 și 6, pentru două calculatoare legate direct."
+    bordered
+  />
+
+  <p>
+    Conectorul se montează pe cablu cu un <strong>clește de sertizat</strong>, după ce firele sunt aranjate în ordinea standardului ales.
+  </p>
+
+  <TopicFigure
+    src={crimpingTool}
+    alt="Clește de sertizat cu mânere albastre pe o masă de lucru, lângă doi conectori RJ-45 transparenți, câteva bucăți de fire colorate și un cablu albastru cu conector montat."
+  />
+</TopicLayout>

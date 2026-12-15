@@ -131,7 +131,7 @@ export const layers: Layer[] = [
       'Hub', 'Repeater', 'SPI', 'I2C', 'Nivelul fizic 802.3 (Ethernet)',
       'Nivelul fizic 802.11 (Wi-Fi)', 'Nivelul fizic 802.15.4 (ZigBee)',
     ],
-    chipPages: { 'Cablu coaxial': 'cablu-coaxial', Hub: 'hub' },
+    chipPages: { 'Cablu coaxial': 'cablu-coaxial', 'RJ-45': 'rj-45', Hub: 'hub' },
   },
 ];
 
