@@ -1,0 +1,47 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { layers } from '../../../data/layers';
+import wifiBands from '../../../assets/fizic/wifi-2-4-vs-5-ghz.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Unde radio"
+  description="Undele radio ca mediu de transmisie: Wi-Fi, benzile de 2.4 GHz și 5 GHz, avantaje, dezavantaje și criptarea WPA2/WPA3."
+>
+  <p>
+    <strong>Undele radio</strong> sunt mediul de transmisie folosit în <strong>rețelele wireless</strong>, unde datele circulă prin aer sub formă de <strong>unde electromagnetice</strong>, fără niciun cablu.
+  </p>
+  <p>
+    Cele mai cunoscute tehnologii care folosesc undele radio sunt <strong>Wi-Fi</strong> (standardele <strong>IEEE 802.11</strong>), <strong>Bluetooth</strong> și <strong>rețelele mobile</strong>.
+  </p>
+  <p>
+    Wi-Fi lucrează în principal pe benzile de frecvență de <strong>2.4 GHz</strong>, <strong>5 GHz</strong> și, la echipamentele mai noi, <strong>6 GHz</strong>.
+  </p>
+  <p>
+    Banda de <strong>2.4 GHz</strong> are o <strong>rază de acoperire mai mare</strong> și <strong>trece mai ușor prin pereți</strong>, dar este mai lentă și mai aglomerată, pentru că o folosesc și multe alte dispozitive.
+  </p>
+  <p>
+    Banda de <strong>5 GHz</strong> oferă <strong>viteze mai mari</strong> și <strong>mai puține interferențe</strong>, dar are o <strong>rază de acoperire mai mică</strong>.
+  </p>
+
+  <TopicFigure
+    src={wifiBands}
+    alt="2.4 GHz și 5 GHz într-o locuință: de la router pleacă o undă portocalie de 2.4 GHz, cu rază lungă, care trece prin perete, și o undă albastră de 5 GHz, cu viteză mare și rază scurtă, care ajunge la telefonul unui om de pe canapea."
+    bordered
+  />
+
+  <p>
+    Principalul avantaj al undelor radio este <strong>mobilitatea</strong>, pentru că utilizatorii se pot conecta oriunde în aria de acoperire.
+  </p>
+  <p>
+    Dezavantajele sunt <strong>interferențele</strong>, <strong>obstacolele care slăbesc semnalul</strong> (pereți, metal, apă) și faptul că toți utilizatorii <strong>împart același mediu de transmisie</strong>.
+  </p>
+  <p>
+    Pentru că semnalul se propagă liber prin aer, <strong>oricine se află în raza de acoperire îl poate intercepta</strong>, așa că rețelele wireless au nevoie de <strong>criptare</strong> (<strong>WPA2</strong> sau <strong>WPA3</strong>).
+  </p>
+</TopicLayout>

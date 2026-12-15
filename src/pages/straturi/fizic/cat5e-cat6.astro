@@ -1,0 +1,134 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const utpPage = sitePath(chipPagePath(layer, 'UTP'));
+const rj45Page = sitePath(chipPagePath(layer, 'RJ-45'));
+
+/** Categoriile de cablu, în ordine istorică. `featured` = cele descrise în text. */
+const categories = [
+  { name: 'Cat3', speed: '10 Mbps', frequency: '16 MHz', length: '100 m', shielding: 'UTP' },
+  { name: 'Cat5', speed: '100 Mbps', frequency: '100 MHz', length: '100 m', shielding: 'UTP' },
+  { name: 'Cat5e', speed: '1 Gbps', frequency: '100 MHz', length: '100 m', shielding: 'UTP', featured: true },
+  {
+    name: 'Cat6',
+    speed: '1 Gbps (10 Gbps până la ~55 m)',
+    frequency: '250 MHz',
+    length: '100 m',
+    shielding: 'UTP sau ecranat',
+    featured: true,
+  },
+  { name: 'Cat6a', speed: '10 Gbps', frequency: '500 MHz', length: '100 m', shielding: 'UTP sau ecranat', featured: true },
+  { name: 'Cat7', speed: '10 Gbps', frequency: '600 MHz', length: '100 m', shielding: 'ecranat (S/FTP)' },
+  { name: 'Cat8', speed: '25–40 Gbps', frequency: '2000 MHz', length: '30 m', shielding: 'ecranat' },
+];
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Cat5e / Cat6 / Cat6a"
+  description="Categoriile cablului UTP: Cat5e, Cat6 și Cat6a, cu viteza, frecvența și lungimea maximă, plus toate categoriile de la Cat3 la Cat8."
+>
+  <p>
+    <strong>Categoria</strong> unui <a href={utpPage}>cablu UTP</a> arată ce <strong>frecvență</strong> și ce <strong>viteză maximă</strong> poate suporta cablul.
+  </p>
+  <p>
+    <strong>Cat5e</strong> (<em lang="en">Category 5 enhanced</em>) suportă viteze de până la <strong>1 Gbps pe 100 de metri</strong>, la o frecvență de <strong>100 MHz</strong>, și este încă foarte răspândit în rețelele de birou și de acasă.
+  </p>
+  <p>
+    <strong>Cat6</strong> suportă tot <strong>1 Gbps pe 100 de metri</strong>, dar ajunge la <strong>10 Gbps</strong> pe distanțe mai scurte, de aproximativ <strong>55 de metri</strong>, la o frecvență de <strong>250 MHz</strong>.
+  </p>
+  <p>
+    <strong>Cat6a</strong> (<em lang="en">Category 6 augmented</em>) suportă <strong>10 Gbps pe toată lungimea de 100 de metri</strong>, la o frecvență de <strong>500 MHz</strong>.
+  </p>
+  <p>
+    Cu cât categoria e mai mare, cu atât firele sunt <strong>răsucite mai strâns</strong> și <strong>separarea dintre perechi</strong> e mai bună, ceea ce reduce interferențele.
+  </p>
+  <p>
+    Toate aceste categorii folosesc <strong>conectori <a href={rj45Page}>RJ-45</a></strong>, deci sunt compatibile cu aceleași echipamente.
+  </p>
+
+  <div class="categories">
+    <table>
+      <caption>Toate categoriile, de la cele vechi la cele noi</caption>
+      <thead>
+        <tr>
+          <th scope="col">Categorie</th>
+          <th scope="col">Viteză maximă</th>
+          <th scope="col">Frecvență</th>
+          <th scope="col">Lungime maximă</th>
+          <th scope="col">Ecranare</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          categories.map((category) => (
+            <tr class:list={{ featured: category.featured }}>
+              <th scope="row">{category.name}</th>
+              <td>{category.speed}</td>
+              <td>{category.frequency}</td>
+              <td>{category.length}</td>
+              <td>{category.shielding}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</TopicLayout>
+
+<style>
+  /* Pe telefon tabelul se derulează pe orizontală, nu iese din pagină. */
+  .categories {
+    margin-block: 1rem;
+    overflow-x: auto;
+    border: 1px solid color-mix(in srgb, var(--color-graphite) 15%, transparent);
+    border-radius: 1rem;
+  }
+
+  table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  caption {
+    padding: 0.9rem 1.1rem;
+    text-align: left;
+    font-weight: 700;
+    color: var(--color-coal);
+  }
+
+  th,
+  td {
+    padding: 0.7rem 1.1rem;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid color-mix(in srgb, var(--color-graphite) 15%, transparent);
+  }
+
+  thead th {
+    background: color-mix(in srgb, var(--layer) 8%, var(--color-paper));
+    font-weight: 700;
+    color: var(--color-coal);
+  }
+
+  tbody th {
+    font-weight: 700;
+    color: var(--color-coal);
+    white-space: nowrap;
+  }
+
+  /* Categoriile din text ies în evidență cu culoarea stratului. */
+  .featured {
+    background: color-mix(in srgb, var(--layer) 6%, var(--color-paper));
+  }
+
+  .featured th {
+    color: var(--layer-ink);
+  }
+</style>

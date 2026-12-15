@@ -2,12 +2,11 @@
 import TopicLayout from '../../../layouts/TopicLayout.astro';
 import TopicFigure from '../../../components/TopicFigure.astro';
 import twistedPairs from '../../../assets/fizic/cablu-utp-perechi.png';
-import { chipPagePath, layerPagePath, layers, sitePath } from '../../../data/layers';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
 
 const layer = layers.find((item) => item.slug === 'fizic')!;
 const rj45Page = sitePath(chipPagePath(layer, 'RJ-45'));
-// Pagina Cat5e/Cat6 nu există încă. Când o facem, intră și în `chipPages` din layers.ts.
-const categoriesPage = sitePath(`${layerPagePath(layer)}cat5e-cat6/`);
+const categoriesPage = sitePath(chipPagePath(layer, 'Cat5e/Cat6'));
 ---
 
 {/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
