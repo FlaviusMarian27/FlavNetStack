@@ -1,0 +1,46 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import twistedPairs from '../../../assets/fizic/cablu-utp-perechi.png';
+import { chipPagePath, layerPagePath, layers, sitePath } from '../../../data/layers';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const rj45Page = sitePath(chipPagePath(layer, 'RJ-45'));
+// Pagina Cat5e/Cat6 nu există încă. Când o facem, intră și în `chipPages` din layers.ts.
+const categoriesPage = sitePath(`${layerPagePath(layer)}cat5e-cat6/`);
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Cablul UTP"
+  description="Cablul UTP: perechile torsadate neecranate, cum reduc perturbațiile, lungimea maximă și categoriile Cat5e și Cat6."
+>
+  <p>
+    <strong>UTP</strong> (<em lang="en">Unshielded Twisted Pair</em>) este cablul cu <strong>perechi torsadate neecranate</strong>, cel mai folosit tip de cablu în rețelele locale.
+  </p>
+  <p>
+    Cablul conține <strong>8 fire de cupru</strong>, grupate în <strong>4 perechi</strong> răsucite una în jurul celeilalte.
+  </p>
+
+  <TopicFigure
+    src={twistedPairs}
+    alt="Capătul unui cablu UTP albastru, cu mantaua tăiată: ies cele 4 perechi de fire răsucite, portocaliu, albastru, verde și maro, fiecare cu perechea ei albă."
+  />
+
+  <p>
+    <strong>Răsucirea firelor</strong> reduce <strong>perturbațiile electromagnetice</strong> și interferența dintre perechile vecine (<strong><em lang="en">crosstalk</em></strong>), fără să fie nevoie de un strat de ecranare.
+  </p>
+  <p>
+    Pentru că nu are ecranare, UTP-ul este <strong>mai ieftin, mai subțire și mai ușor de montat</strong> decât varianta ecranată <strong>STP</strong> (<em lang="en">Shielded Twisted Pair</em>).
+  </p>
+  <p>
+    Lungimea maximă a unui segment de cablu UTP este de <strong>100 de metri</strong>, după care semnalul se degradează.
+  </p>
+  <p>
+    La capete, cablul UTP se termină cu <strong>conectori <a href={rj45Page}>RJ-45</a></strong>.
+  </p>
+  <p>
+    Cablurile UTP sunt împărțite pe <strong>categorii</strong>, precum <strong><a href={categoriesPage}>Cat5e</a></strong> sau <strong><a href={categoriesPage}>Cat6</a></strong>, care diferă prin <strong>viteza maximă</strong> suportată.
+  </p>
+</TopicLayout>

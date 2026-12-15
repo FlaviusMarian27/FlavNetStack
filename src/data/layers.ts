@@ -134,6 +134,7 @@ export const layers: Layer[] = [
     chipPages: {
       'Cablu coaxial': 'cablu-coaxial',
       'RJ-45': 'rj-45',
+      UTP: 'utp',
       'Straight-through vs Crossover': 'straight-through-vs-crossover',
       Hub: 'hub',
     },
