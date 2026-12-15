@@ -1,0 +1,61 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import fiberLayers from '../../../assets/fizic/fibra-optica-straturi.png';
+import scConnector from '../../../assets/fizic/conector-fibra-sc.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const singleModePage = sitePath(chipPagePath(layer, 'Single-mode'));
+const multimodePage = sitePath(chipPagePath(layer, 'Multimode'));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Fibra optică"
+  description="Fibra optică: impulsuri de lumină, reflexia totală internă, straturile fibrei, avantaje, dezavantaje, conectori și tipurile single-mode și multimode."
+>
+  <p>
+    <strong>Fibra optică</strong> transmite datele sub formă de <strong>impulsuri de lumină</strong>, printr-un fir foarte subțire de <strong>sticlă sau plastic</strong>.
+  </p>
+  <p>
+    Lumina rămâne în interiorul fibrei datorită <strong>reflexiei totale interne</strong>, care o „ricoșează” de pereții miezului pe toată lungimea cablului.
+  </p>
+  <p>
+    O fibră are mai multe straturi: <strong>miezul</strong> (<em lang="en">core</em>), prin care trece lumina, <strong>învelișul</strong> (<em lang="en">cladding</em>), care o reflectă înapoi în miez, un <strong>strat de protecție</strong> (<em lang="en">buffer</em>) și <strong>mantaua exterioară</strong> (<em lang="en">jacket</em>).
+  </p>
+
+  <TopicFigure
+    src={fiberLayers}
+    alt="Capătul unui cablu de fibră optică, cu mantaua neagră tăiată: sub ea, un strat de fibre galbene de protecție, apoi tuburi colorate din care ies mai multe fibre subțiri și transparente, cu lumină roșie și albastră la vârf."
+  />
+
+  <p>
+    Fibra optică poate transmite date pe <strong>distanțe foarte mari</strong>, de ordinul kilometrilor, și la <strong>viteze mult mai mari</strong> decât cablul de cupru.
+  </p>
+  <p>
+    Pentru că folosește lumină, nu semnal electric, fibra <strong>nu este afectată de perturbațiile electromagnetice</strong> și poate fi montată lângă cabluri de curent sau motoare.
+  </p>
+  <p>
+    Fibra este și <strong>mai greu de interceptat</strong> decât cuprul, pentru că nu emite semnal în exterior.
+  </p>
+  <p>
+    Dezavantajele sunt <strong>costul mai mare</strong>, <strong>fragilitatea</strong> și faptul că montarea și sudarea ei necesită <strong>echipamente speciale</strong>.
+  </p>
+  <p>
+    De obicei, fibrele se folosesc <strong>în perechi</strong>, una pentru <strong>transmisie</strong> și una pentru <strong>recepție</strong>.
+  </p>
+  <p>
+    Cei mai întâlniți conectori pentru fibră sunt <strong>SC</strong>, <strong>LC</strong> și <strong>ST</strong>.
+  </p>
+
+  <TopicFigure
+    src={scConnector}
+    alt="Conector SC albastru pe un cablu de fibră optică galben, cu capacul de protecție transparent scos alături, pe o masă de lucru."
+  />
+
+  <p>
+    În funcție de modul în care se propagă lumina, fibra poate fi <strong><a href={singleModePage}><em lang="en">single-mode</em></a></strong> sau <strong><a href={multimodePage}><em lang="en">multimode</em></a></strong>.
+  </p>
+</TopicLayout>

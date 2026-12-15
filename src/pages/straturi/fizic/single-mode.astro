@@ -1,0 +1,33 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import singleModeFiber from '../../../assets/fizic/fibra-single-mode.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const fiberPage = sitePath(chipPagePath(layer, 'Fibră optică'));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Single-mode"
+  description="Fibra optică single-mode: miez de ~9 µm, lumină pe un singur drum, laser, distanțe de zeci de kilometri."
+>
+  <p>
+    <a href={fiberPage}>Fibra</a> <strong><em lang="en">single-mode</em></strong> are un <strong>miez foarte subțire</strong>, de aproximativ <strong>9 µm</strong>, prin care lumina urmează <strong>un singur drum</strong>.
+  </p>
+
+  <TopicFigure
+    src={singleModeFiber}
+    alt="Secțiune printr-o fibră single-mode: un laser trimite lumina, care merge în linie dreaptă printr-un miez foarte subțire, de la un capăt la altul al fibrei."
+    bordered
+  />
+
+  <p>
+    Sursa de lumină este un <strong>laser</strong>, iar semnalul ajunge pe <strong>distanțe foarte mari</strong>, de <strong>zeci de kilometri</strong>, cu <strong>pierderi mici</strong>.
+  </p>
+  <p>
+    Este <strong>mai scumpă</strong> și se folosește pentru <strong>legături pe distanțe lungi</strong>, cum ar fi între clădiri, orașe sau la furnizorii de internet.
+  </p>
+</TopicLayout>

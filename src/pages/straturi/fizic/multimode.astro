@@ -1,0 +1,33 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import multimodeFiber from '../../../assets/fizic/fibra-multimode.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const fiberPage = sitePath(chipPagePath(layer, 'Fibră optică'));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Multimode"
+  description="Fibra optică multimode: miez de 50 sau 62.5 µm, lumină pe mai multe drumuri, LED, distanțe de sute de metri."
+>
+  <p>
+    <a href={fiberPage}>Fibra</a> <strong><em lang="en">multimode</em></strong> are un <strong>miez mai gros</strong>, de <strong>50 sau 62.5 µm</strong>, prin care lumina urmează <strong>mai multe drumuri în același timp</strong>.
+  </p>
+
+  <TopicFigure
+    src={multimodeFiber}
+    alt="Secțiune printr-o fibră multimode: lumina intră în miezul gros și se împarte în mai multe raze, care ricoșează de pereți pe drumuri diferite și ies la capăt în direcții diferite."
+    bordered
+  />
+
+  <p>
+    Sursa de lumină este de obicei un <strong>LED</strong> sau un <strong>laser ieftin</strong>, iar pentru că razele ajung la capăt la <strong>momente diferite</strong>, distanța maximă este mai mică, de ordinul <strong>sutelor de metri</strong>.
+  </p>
+  <p>
+    Este <strong>mai ieftină</strong> și se folosește <strong>în interiorul clădirilor</strong> și în <strong>centrele de date</strong>, pe distanțe scurte.
+  </p>
+</TopicLayout>
