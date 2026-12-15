@@ -1,0 +1,41 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import wifiRepeater from '../../../assets/fizic/repeater-wifi.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const page = (chip: string) => sitePath(chipPagePath(layer, chip));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Repeater"
+  description="Repeater-ul: regenerează semnalul ca să ajungă mai departe, lucrează la stratul 1 și extinde domeniul de coliziune. Plus repeaterele Wi-Fi."
+>
+  <p>
+    Repeater-ul este un <strong>echipament activ</strong> de la <strong>stratul 1 OSI</strong>, care primește semnalul, îl <strong>regenerează</strong> și îl <strong>retransmite</strong> mai departe.
+  </p>
+  <p>
+    Rolul lui este să <strong>mărească distanța</strong> pe care poate ajunge semnalul, pentru că pe un cablu acesta se degradează odată cu lungimea, de exemplu după <strong>100 de metri</strong> la <a href={page('UTP')}>UTP</a>.
+  </p>
+  <p>
+    Repeater-ul lucrează <strong>doar la nivel electric</strong> și <strong>nu analizează datele</strong>, așa că nu știe nimic despre adrese, cadre sau pachete.
+  </p>
+  <p>
+    Un repeater clasic are doar <strong>două porturi</strong>, iar un <a href={page('Hub')}>hub</a> poate fi privit ca un <strong>repeater cu mai multe porturi</strong>.
+  </p>
+  <p>
+    La fel ca <a href={page('Hub')}>hub-ul</a>, repeater-ul <strong>nu separă domeniile de coliziune</strong>, ci doar le <strong>extinde</strong>, pentru că tot ce primește pe un port trimite mai departe.
+  </p>
+  <p>
+    În rețelele wireless există și <strong>repeatere <a href={page('Unde radio')}>Wi-Fi</a></strong> (<em lang="en">range extender</em>), care preiau semnalul de la router și îl retransmit ca să acopere o zonă mai mare.
+  </p>
+
+  <TopicFigure
+    src={wifiRepeater}
+    alt="Repeater Wi-Fi în trei camere: routerul din prima cameră trimite semnalul, repeater-ul din priza camerei din mijloc îl preia și îl retransmite, iar în a treia cameră un om pe fotoliu prinde semnalul extins pe telefon și laptop."
+    bordered
+  />
+</TopicLayout>

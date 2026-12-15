@@ -139,6 +139,7 @@ export const layers: Layer[] = [
       'Straight-through vs Crossover': 'straight-through-vs-crossover',
       'Unde radio': 'unde-radio',
       Hub: 'hub',
+      Repeater: 'repeater',
     },
   },
 ];
