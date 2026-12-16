@@ -1,10 +1,11 @@
 ---
 import TopicLayout from '../../../layouts/TopicLayout.astro';
 import TopicFigure from '../../../components/TopicFigure.astro';
-import { layers } from '../../../data/layers';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
 import wifiBands from '../../../assets/fizic/wifi-2-4-vs-5-ghz.png';
 
 const layer = layers.find((item) => item.slug === 'fizic')!;
+const wifiPage = sitePath(chipPagePath(layer, 'Nivelul fizic 802.11 (Wi-Fi)'));
 ---
 
 {/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
@@ -17,7 +18,7 @@ const layer = layers.find((item) => item.slug === 'fizic')!;
     <strong>Undele radio</strong> sunt mediul de transmisie folosit în <strong>rețelele wireless</strong>, unde datele circulă prin aer sub formă de <strong>unde electromagnetice</strong>, fără niciun cablu.
   </p>
   <p>
-    Cele mai cunoscute tehnologii care folosesc undele radio sunt <strong>Wi-Fi</strong> (standardele <strong>IEEE 802.11</strong>), <strong>Bluetooth</strong> și <strong>rețelele mobile</strong>.
+    Cele mai cunoscute tehnologii care folosesc undele radio sunt <strong><a href={wifiPage}>Wi-Fi</a></strong> (standardele <strong><a href={wifiPage}>IEEE 802.11</a></strong>), <strong>Bluetooth</strong> și <strong>rețelele mobile</strong>.
   </p>
   <p>
     Wi-Fi lucrează în principal pe benzile de frecvență de <strong>2.4 GHz</strong>, <strong>5 GHz</strong> și, la echipamentele mai noi, <strong>6 GHz</strong>.

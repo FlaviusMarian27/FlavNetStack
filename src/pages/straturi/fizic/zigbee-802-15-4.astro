@@ -1,0 +1,36 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const page = (chip: string) => sitePath(chipPagePath(layer, chip));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Nivelul fizic 802.15.4 (ZigBee)"
+  description="Nivelul fizic IEEE 802.15.4: rețele wireless cu viteză mică și consum redus (LR-WPAN), benzi, viteze, rază și ZigBee în stea sau mesh."
+>
+  <p>
+    <strong>IEEE 802.15.4</strong> este standardul pentru <strong>rețelele personale <a href={page('Unde radio')}>wireless</a></strong> cu <strong>viteză mică</strong> și <strong>consum redus de energie</strong> (<strong>LR-WPAN</strong>), folosite mai ales în <strong>IoT</strong>, la senzori și la automatizarea locuinței.
+  </p>
+  <p>
+    Standardul definește doar <strong>nivelul fizic</strong> și <strong>subnivelul MAC</strong>, iar protocoale precum <strong>ZigBee</strong>, <strong>Thread</strong> sau <strong>6LoWPAN</strong> sunt construite deasupra lui.
+  </p>
+  <p>
+    Lucrează pe benzile de <strong>2.4 GHz</strong> (la nivel mondial), <strong>868 MHz</strong> (în Europa) și <strong>915 MHz</strong> (în America).
+  </p>
+  <p>
+    Viteza este mică: până la <strong>250 kbps</strong> pe 2.4 GHz, <strong>20 kbps</strong> pe 868 MHz și <strong>40 kbps</strong> pe 915 MHz.
+  </p>
+  <p>
+    Raza de acoperire este de aproximativ <strong>10–100 de metri</strong>, în funcție de mediu și de puterea de emisie.
+  </p>
+  <p>
+    Principalul avantaj este <strong>consumul foarte mic de energie</strong>: un senzor poate funcționa <strong>ani de zile pe o singură baterie</strong>, pentru că stă în <strong>modul de repaus</strong> cât timp nu transmite.
+  </p>
+  <p>
+    ZigBee folosește 802.15.4 pentru a forma rețele de tip <strong><a href={page('Hub')}>stea</a></strong> sau <strong>mesh</strong>, în care mesajele pot trece prin mai multe dispozitive până la destinație, <strong>mărind astfel acoperirea</strong>.
+  </p>
+</TopicLayout>

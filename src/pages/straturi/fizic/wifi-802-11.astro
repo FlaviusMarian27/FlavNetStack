@@ -1,0 +1,55 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicTable from '../../../components/TopicTable.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const page = (chip: string) => sitePath(chipPagePath(layer, chip));
+
+/** Versiunile Wi-Fi, în ordine istorică. `featured` = cele care au nume Wi-Fi N. */
+const versions = [
+  { cells: ['802.11b', '–', '2.4 GHz', '11 Mbps'] },
+  { cells: ['802.11a', '–', '5 GHz', '54 Mbps'] },
+  { cells: ['802.11g', '–', '2.4 GHz', '54 Mbps'] },
+  { cells: ['802.11n', 'Wi-Fi 4', '2.4 / 5 GHz', '600 Mbps'], featured: true },
+  { cells: ['802.11ac', 'Wi-Fi 5', '5 GHz', '~3.5 Gbps'], featured: true },
+  { cells: ['802.11ax', 'Wi-Fi 6 / 6E', '2.4 / 5 / 6 GHz', '~9.6 Gbps'], featured: true },
+  { cells: ['802.11be', 'Wi-Fi 7', '2.4 / 5 / 6 GHz', '~46 Gbps'], featured: true },
+];
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Nivelul fizic 802.11 (Wi-Fi)"
+  description="Nivelul fizic IEEE 802.11 (Wi-Fi): benzi și canale, half-duplex, MIMO, CSMA/CA și tabelul versiunilor de la 802.11b la Wi-Fi 7."
+>
+  <p>
+    <strong>IEEE 802.11</strong> este standardul pentru <strong>rețelele locale wireless (WLAN)</strong>, iar partea lui de nivel fizic definește cum se transmit biții prin <a href={page('Unde radio')}>unde radio</a>: <strong>frecvențele</strong>, <strong>canalele</strong>, <strong>modulația</strong> și <strong>viteza</strong>.
+  </p>
+  <p>
+    Wi-Fi lucrează pe benzile de frecvență de <strong>2.4 GHz</strong>, <strong>5 GHz</strong> și, la versiunile mai noi, <strong>6 GHz</strong>.
+  </p>
+  <p>
+    Fiecare bandă este împărțită în <strong>canale</strong>. În banda de 2.4 GHz, doar <strong>canalele 1, 6 și 11</strong> nu se suprapun, așa că sunt cele recomandate pentru rețele vecine.
+  </p>
+  <p>
+    Mediul radio este <strong>comun tuturor dispozitivelor</strong> din zonă, așa că transmisia este <strong><em lang="en">half-duplex</em></strong>: un singur dispozitiv poate transmite la un moment dat pe un canal.
+  </p>
+  <p>
+    Versiunile mai noi cresc viteza prin <strong>canale mai late</strong> și prin <strong>MIMO</strong>, adică folosirea <strong>mai multor antene</strong> pentru a transmite și recepționa în paralel.
+  </p>
+  <p>
+    La fel ca <a href={page('Nivelul fizic 802.3 (Ethernet)')}>802.3</a>, standardul 802.11 acoperă și o parte din <strong>stratul 2</strong>, unde accesul la mediu este controlat prin <strong>CSMA/CA</strong>.
+  </p>
+
+  <TopicTable
+    caption="Versiunile Wi-Fi"
+    columns={['Standard', 'Nume', 'Bandă', 'Viteză maximă teoretică']}
+    rows={versions}
+  />
+
+  <p>
+    Vitezele din tabel sunt <strong>teoretice</strong>. În practică, <a href={page('Throughput')}><em lang="en">throughput</em></a>-ul e <strong>mult mai mic</strong>, din cauza distanței, a obstacolelor și a numărului de dispozitive conectate.
+  </p>
+</TopicLayout>

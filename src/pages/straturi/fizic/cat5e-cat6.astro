@@ -1,5 +1,6 @@
 ---
 import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicTable from '../../../components/TopicTable.astro';
 import { chipPagePath, layers, sitePath } from '../../../data/layers';
 
 const layer = layers.find((item) => item.slug === 'fizic')!;
@@ -8,20 +9,13 @@ const rj45Page = sitePath(chipPagePath(layer, 'RJ-45'));
 
 /** Categoriile de cablu, în ordine istorică. `featured` = cele descrise în text. */
 const categories = [
-  { name: 'Cat3', speed: '10 Mbps', frequency: '16 MHz', length: '100 m', shielding: 'UTP' },
-  { name: 'Cat5', speed: '100 Mbps', frequency: '100 MHz', length: '100 m', shielding: 'UTP' },
-  { name: 'Cat5e', speed: '1 Gbps', frequency: '100 MHz', length: '100 m', shielding: 'UTP', featured: true },
-  {
-    name: 'Cat6',
-    speed: '1 Gbps (10 Gbps până la ~55 m)',
-    frequency: '250 MHz',
-    length: '100 m',
-    shielding: 'UTP sau ecranat',
-    featured: true,
-  },
-  { name: 'Cat6a', speed: '10 Gbps', frequency: '500 MHz', length: '100 m', shielding: 'UTP sau ecranat', featured: true },
-  { name: 'Cat7', speed: '10 Gbps', frequency: '600 MHz', length: '100 m', shielding: 'ecranat (S/FTP)' },
-  { name: 'Cat8', speed: '25–40 Gbps', frequency: '2000 MHz', length: '30 m', shielding: 'ecranat' },
+  { cells: ['Cat3', '10 Mbps', '16 MHz', '100 m', 'UTP'] },
+  { cells: ['Cat5', '100 Mbps', '100 MHz', '100 m', 'UTP'] },
+  { cells: ['Cat5e', '1 Gbps', '100 MHz', '100 m', 'UTP'], featured: true },
+  { cells: ['Cat6', '1 Gbps (10 Gbps până la ~55 m)', '250 MHz', '100 m', 'UTP sau ecranat'], featured: true },
+  { cells: ['Cat6a', '10 Gbps', '500 MHz', '100 m', 'UTP sau ecranat'], featured: true },
+  { cells: ['Cat7', '10 Gbps', '600 MHz', '100 m', 'ecranat (S/FTP)'] },
+  { cells: ['Cat8', '25–40 Gbps', '2000 MHz', '30 m', 'ecranat'] },
 ];
 ---
 
@@ -50,85 +44,9 @@ const categories = [
     Toate aceste categorii folosesc <strong>conectori <a href={rj45Page}>RJ-45</a></strong>, deci sunt compatibile cu aceleași echipamente.
   </p>
 
-  <div class="categories">
-    <table>
-      <caption>Toate categoriile, de la cele vechi la cele noi</caption>
-      <thead>
-        <tr>
-          <th scope="col">Categorie</th>
-          <th scope="col">Viteză maximă</th>
-          <th scope="col">Frecvență</th>
-          <th scope="col">Lungime maximă</th>
-          <th scope="col">Ecranare</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          categories.map((category) => (
-            <tr class:list={{ featured: category.featured }}>
-              <th scope="row">{category.name}</th>
-              <td>{category.speed}</td>
-              <td>{category.frequency}</td>
-              <td>{category.length}</td>
-              <td>{category.shielding}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-  </div>
+  <TopicTable
+    caption="Toate categoriile, de la cele vechi la cele noi"
+    columns={['Categorie', 'Viteză maximă', 'Frecvență', 'Lungime maximă', 'Ecranare']}
+    rows={categories}
+  />
 </TopicLayout>
-
-<style>
-  /* Pe telefon tabelul se derulează pe orizontală, nu iese din pagină. */
-  .categories {
-    margin-block: 1rem;
-    overflow-x: auto;
-    border: 1px solid color-mix(in srgb, var(--color-graphite) 15%, transparent);
-    border-radius: 1rem;
-  }
-
-  table {
-    width: 100%;
-    min-width: 40rem;
-    border-collapse: collapse;
-    font-size: 1.0625rem;
-    line-height: 1.4;
-  }
-
-  caption {
-    padding: 0.9rem 1.1rem;
-    text-align: left;
-    font-weight: 700;
-    color: var(--color-coal);
-  }
-
-  th,
-  td {
-    padding: 0.7rem 1.1rem;
-    text-align: left;
-    vertical-align: top;
-    border-top: 1px solid color-mix(in srgb, var(--color-graphite) 15%, transparent);
-  }
-
-  thead th {
-    background: color-mix(in srgb, var(--layer) 8%, var(--color-paper));
-    font-weight: 700;
-    color: var(--color-coal);
-  }
-
-  tbody th {
-    font-weight: 700;
-    color: var(--color-coal);
-    white-space: nowrap;
-  }
-
-  /* Categoriile din text ies în evidență cu culoarea stratului. */
-  .featured {
-    background: color-mix(in srgb, var(--layer) 6%, var(--color-paper));
-  }
-
-  .featured th {
-    color: var(--layer-ink);
-  }
-</style>

@@ -1,0 +1,33 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const page = (chip: string) => sitePath(chipPagePath(layer, chip));
+---
+
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Nivelul fizic 802.3 (Ethernet)"
+  description="Nivelul fizic IEEE 802.3 (Ethernet): denumirile variantelor (10BASE-T, 1000BASE-SX…), cupru și fibră, autonegociere și legătura cu subnivelul MAC."
+>
+  <p>
+    <strong>IEEE 802.3</strong> este standardul <strong>Ethernet</strong>, iar partea lui de nivel fizic definește <strong>cum se transmit biții pe cablu</strong>: tipul de mediu, conectorii, <a href={page('Codificare')}>codificarea</a> și viteza.
+  </p>
+  <p>
+    Variantele Ethernet au denumiri de forma <strong>viteză + BASE + mediu</strong>, unde <strong>BASE</strong> înseamnă <strong>transmisie în bandă de bază</strong>, iar ultima parte arată tipul cablului (<strong>T</strong> pentru perechi torsadate, <strong>F/SX/LX</strong> pentru fibră).
+  </p>
+  <p>
+    Cele mai întâlnite sunt <strong>10BASE-T</strong> (10 Mbps), <strong>100BASE-TX</strong> (100 Mbps), <strong>1000BASE-T</strong> (1 Gbps) și <strong>10GBASE-T</strong> (10 Gbps), toate pe <a href={page('UTP')}>cablu UTP</a> cu <a href={page('RJ-45')}>conectori RJ-45</a>.
+  </p>
+  <p>
+    Pentru <strong>distanțe mai mari</strong> se folosesc variantele pe <a href={page('Fibră optică')}>fibră optică</a>, de exemplu <strong>1000BASE-SX</strong> pe <a href={page('Multimode')}>multimode</a> și <strong>1000BASE-LX</strong> pe <a href={page('Single-mode')}>single-mode</a>.
+  </p>
+  <p>
+    Echipamentele Ethernet negociază automat <strong>viteza</strong> și <strong>modul de lucru</strong> (<em lang="en">half</em> sau <em lang="en">full duplex</em>) prin <strong>autonegociere</strong>.
+  </p>
+  <p>
+    Standardul 802.3 acoperă și o parte din <strong>stratul 2</strong>, prin <strong>subnivelul MAC</strong>, unde sunt definite <strong>cadrul Ethernet</strong> și <strong>adresele MAC</strong>.
+  </p>
+</TopicLayout>
