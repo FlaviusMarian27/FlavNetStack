@@ -1,0 +1,41 @@
+---
+import TopicLayout from '../../../layouts/TopicLayout.astro';
+import TopicFigure from '../../../components/TopicFigure.astro';
+import { chipPagePath, layers, sitePath } from '../../../data/layers';
+import physicalLayer from '../../../assets/fizic/stratul-fizic.png';
+
+const layer = layers.find((item) => item.slug === 'fizic')!;
+const page = (chip: string) => sitePath(chipPagePath(layer, chip));
+---
+
+{/* Pagina stratului, la care duce titlul „Fizic” de pe Home. */}
+{/* Fiecare paragraf pe un singur rând: Astro șterge spațiul dacă un rând începe cu <strong>. */}
+<TopicLayout
+  layer={layer}
+  title="Stratul 1: Fizic"
+  description="Stratul fizic al modelului OSI: transmiterea biților ca semnale electrice, optice sau radio, caracteristicile fizice ale rețelei, hub-ul și repeater-ul."
+  showLayerLabel={false}
+>
+  <p>
+    <strong>Stratul fizic</strong> este <strong>cel mai de jos nivel</strong> al modelului OSI și se ocupă de <strong>transmiterea efectivă a biților</strong> de la un dispozitiv la altul.
+  </p>
+  <p>
+    El <strong>transformă biții</strong> primiți de la stratul legătură de date <strong>în semnale</strong> care pot circula pe mediu: <strong>impulsuri electrice</strong> pe <a href={page('UTP')}>cablul de cupru</a>, <strong>impulsuri de lumină</strong> pe <a href={page('Fibră optică')}>fibra optică</a> sau <strong><a href={page('Unde radio')}>unde radio</a></strong> în rețelele wireless.
+  </p>
+
+  <TopicFigure
+    src={physicalLayer}
+    alt="Biții 0 și 1 pleacă de la un echipament de rețea pe trei medii diferite: ca impulsuri electrice pe cablu de cupru, ca impulsuri de lumină colorată pe fibră optică și ca unde radio de la un router wireless, și ajung la un switch."
+    bordered
+  />
+
+  <p>
+    Tot aici sunt definite <strong>caracteristicile fizice</strong> ale rețelei: tipurile de <strong>cabluri</strong> și <strong><a href={page('RJ-45')}>conectori</a></strong>, <strong>nivelurile de tensiune</strong>, <strong>frecvențele</strong>, <strong><a href={page('Codificare')}>codificarea semnalului</a></strong> și <strong><a href={page('Lățime de bandă')}>viteza de transmisie</a></strong>.
+  </p>
+  <p>
+    Stratul fizic <strong>nu înțelege datele</strong> pe care le transportă, <strong>nu cunoaște adrese</strong> și <strong>nu corectează erori</strong>: pentru el, totul este doar un <strong>șir de 0 și 1</strong>.
+  </p>
+  <p>
+    Echipamentele care lucrează doar la acest nivel sunt <strong><a href={page('Hub')}>hub-ul</a></strong> și <strong><a href={page('Repeater')}>repeater-ul</a></strong>, iar unitatea de date (<strong>PDU</strong>) este <strong>bitul</strong>.
+  </p>
+</TopicLayout>

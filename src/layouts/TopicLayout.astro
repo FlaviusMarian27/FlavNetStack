@@ -10,9 +10,11 @@ interface Props {
   layer: Layer;
   title: string;
   description: string;
+  /** Eticheta „Stratul N, Nume” de deasupra titlului; pe pagina stratului titlul o spune deja. */
+  showLayerLabel?: boolean;
 }
 
-const { layer, title, description } = Astro.props;
+const { layer, title, description, showLayerLabel = true } = Astro.props;
 const backUrl = sitePath(`#${layerId(layer)}`);
 ---
 
@@ -32,8 +34,8 @@ const backUrl = sitePath(`#${layerId(layer)}`);
         Înapoi la stratul {layer.name}
       </a>
 
-      <p class="mt-12 text-label font-semibold text-layer-ink">Stratul {layer.number}, {layer.name}</p>
-      <h1 class="mt-2 font-wide text-title leading-[1.05] font-extrabold text-coal">{title}</h1>
+      {showLayerLabel && <p class="mt-12 text-label font-semibold text-layer-ink">Stratul {layer.number}, {layer.name}</p>}
+      <h1 class:list={[showLayerLabel ? 'mt-2' : 'mt-12', 'font-wide text-title leading-[1.05] font-extrabold text-coal']}>{title}</h1>
 
       <div class="mt-8 flex flex-col gap-6 text-xl leading-relaxed lg:text-[1.375rem]">
         <slot />
